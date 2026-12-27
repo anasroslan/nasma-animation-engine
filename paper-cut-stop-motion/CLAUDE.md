@@ -1,0 +1,32 @@
+# Arahan untuk Claude
+
+Folder ni ada satu animation: **Paper Cut-Out + Torn Paper + Stop Motion**. Watak, produk dan latar nampak macam digunting dari kertas. Babak bertukar dan produk dibuka dengan kesan koyak. Gerak tersentak sikit, macam digerakkan dengan tangan. Tugas kau: buat video yang sama untuk produk pengguna. Bercakap dalam Bahasa Melayu yang mudah.
+
+## Fail
+- `PRODUK.md`: borang pengguna. `produk-saya/`: bahan pengguna.
+- `enjin/tetapan.py`: contoh Karipap Mak Teh, dan penerangan setiap tetapan. Baca semua penerangan tu dulu.
+- `enjin/buat.py`: jalankan `semak`, `video`, `ayat` atau `potong`.
+- Fail lain dalam `enjin/`: enjin. Jangan ubah.
+- `enjin/bahan/`: bahan contoh Karipap Mak Teh. Untuk rujukan sahaja, jangan guna dalam iklan pengguna.
+
+## Cara kerja
+1. Semak Python 3, ffmpeg dan Google Chrome ada. Jalankan `pip install -r requirements.txt`. Kalau ada yang kurang, beritahu pengguna dan minta izin sebelum pasang.
+2. Baca `PRODUK.md` dan tengok isi `produk-saya`. Kalau bahan pengguna ada di folder luar, salin masuk ke `produk-saya` dulu. Tanya benda penting yang kosong. Jangan reka harga, kelebihan, testimoni, stok atau fakta.
+3. Kalau storyboard dah ada, ikut storyboard tu. Kalau belum ada, cadangkan dulu: apa yang berlaku setiap babak dan ayat yang disebut. Tunggu pengguna setuju.
+4. Salin `enjin/tetapan.py` jadi `enjin/tetapan_saya.py`. Ubah salinan tu sahaja. Laluan bahan pengguna: `../produk-saya/produk.png`.
+   Gambar yang masih ada latar kosong: `python enjin/buat.py potong produk-saya/produk.jpg`, kemudian tengok tepi potongan tu dalam saiz penuh.
+5. Kalau ada suara, jalankan `python enjin/buat.py ayat produk-saya/suara.wav`. `mula`, `tumpu` dan kapsyen mesti ikut masa ayat tu. Kalau belum ada suara, guna `SUARA = None`.
+6. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dalam saiz penuh dan betulkan sendiri dulu:
+   - Semua benda dalam satu babak nampak dari bahan yang sama.
+   - Penutup tunjuk foto sebenar produk.
+   - Tulisan atas jalur kertas tak terkeluar.
+   - Bentuk, warna dan label produk sama dengan foto sebenar pengguna.
+   - Tulisan mesti kontra dengan background. Engine laraskan sendiri dan beritahu kalau ada warna yang ditukar. Tengok gambar juga.
+   - Tiada bahan contoh Karipap Mak Teh yang tertinggal: jenama, logo, warna, ayat, gambar.
+7. Tunjuk gambar semak kepada pengguna. Bila dia setuju, jalankan `python enjin/buat.py video tetapan_saya`. Render ambil masa beberapa minit, jadi jalankan di latar belakang.
+
+## Ingat
+- Gerak 12 langkah sesaat ialah rupa animation ni. Jangan licinkan.
+- Tak semua jenis babak perlu diguna. Pilih yang bantu cerita, dan bilangan babak bebas.
+- Gambar yang tak jadi (tangan pelik, bentuk berubah): beritahu babak mana dan biar pengguna putuskan nak generate semula atau tukar.
+- Perlu internet masa render, untuk font.

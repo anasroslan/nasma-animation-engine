@@ -7,6 +7,14 @@ Engine animation untuk buat video produk anda dengan Claude Code. Setiap folder 
 | [![Drop Reveal + Text Behind](drop-reveal-text-behind/gambar.jpg)<br>**Drop Reveal + Text Behind**](drop-reveal-text-behind) | Skincare, minyak wangi, kopi, madu, bedak, rempah, biskut, kerepek |
 | [![Glass Cards + Chat + Live Map](glass-cards-chat-map/gambar.jpg)<br>**Glass Cards + Chat + Live Map**](glass-cards-chat-map) | Servis aircond, dobi, plumber, cuci rumah, klinik, bengkel, salun, runner, katering |
 | [![Blueprint Draw + X-Ray Callout](blueprint-draw-xray-callout/gambar.jpg)<br>**Blueprint Draw + X-Ray Callout**](blueprint-draw-xray-callout) | Beg, kotak makan, botol air, kasut, perabot, almari, stroller, organizer, alat dapur |
+| [![3D Burst + Fold + Toss](3d-burst-fold-toss/gambar.jpg)<br>**3D Burst + Fold + Toss**](3d-burst-fold-toss) | Karipap, roti, burger, biskut, pau, coklat, kopi, kacang, kerepek |
+| [![Squash & Stretch + Smoke Puff + Iris](squash-stretch-smoke-puff-iris/gambar.jpg)<br>**Squash & Stretch + Smoke Puff + Iris**](squash-stretch-smoke-puff-iris) | Makanan, minuman, barang dapur, mainan, barang sekolah, servis harian |
+| [![Kinetic Type + Image Fill + Number Flip](kinetic-type-image-fill-number-flip/gambar.jpg)<br>**Kinetic Type + Image Fill + Number Flip**](kinetic-type-image-fill-number-flip) | Promosi harga, jualan murah, makanan, kopi, kelas, tiket, produk yang gambarnya tak banyak |
+| [![Paper Cut-Out + Torn Paper + Stop Motion](paper-cut-stop-motion/gambar.jpg)<br>**Paper Cut-Out + Torn Paper + Stop Motion**](paper-cut-stop-motion) | Kuih, kopi, kraf tangan, buku, barang bayi, bisnes keluarga, cerita jenama |
+| [![Photo Push-In + Crumb Burst + Word Rise](photo-push-in-crumb-burst-word-rise/gambar.jpg)<br>**Photo Push-In + Crumb Burst + Word Rise**](photo-push-in-crumb-burst-word-rise) | Makanan, kek, kopi, homestay, kereta, barang kemas, hiasan rumah, apa-apa yang gambarnya cantik |
+| [![Bento Grid Morph + Counter + Lid Reveal](bento-grid-morph-counter-lid-reveal/gambar.jpg)<br>**Bento Grid Morph + Counter + Lid Reveal**](bento-grid-morph-counter-lid-reveal) | Kuih raya, hamper, promosi bermusim, tempahan terhad, tiket, menu, pakej servis |
+| [![Exploded View + Sound Wave](exploded-view-sound-wave/gambar.jpg)<br>**Exploded View + Sound Wave**](exploded-view-sound-wave) | Earbud, speaker, power bank, jam, tilam, kasut, penapis air, kipas, topi keledar |
+| [![Evidence Board + Red String + CCTV](evidence-board-red-string-cctv/gambar.jpg)<br>**Evidence Board + Red String + CCTV**](evidence-board-red-string-cctv) | Makanan yang laju habis, snek, barang yang selalu hilang, perangkap tikus, CCTV, kunci, servis cuci |
 
 ## Cara ambil satu animation
 
