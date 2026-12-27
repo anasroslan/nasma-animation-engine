@@ -42,7 +42,7 @@ Folder ni ada satu animation: **Freeze Time + Disassemble + Reassemble**. Satu b
 10. Tunjuk gambar semak kepada pengguna. Bila dia setuju, jalankan `python enjin/buat.py video tetapan_saya`. Render ambil masa beberapa minit, jadi jalankan di latar belakang.
 
 ## Ingat
-- Atas skrin hanya nama bahagian dan nombor. Jangan tulis apa yang orang dah nampak ("sekarang ia terbuka"). Narrator pun sama: fakta teknikal sahaja.
+- Atas skrin: nama bahagian, **fungsi dia** (`fungsi` dalam `LABEL`: apa dia buat dan apa jadi pada bahagian seterusnya), dan nombor. Nama sahaja tak cukup kalau tiada narrator. Beri 4.5 hingga 5 saat setiap bahagian supaya sempat dibaca. Jangan tulis apa yang orang dah nampak ("sekarang ia terbuka"). Narrator pun sama: fakta teknikal sahaja.
 - Tiga hingga enam bahagian yang diterangkan. Paling banyak dua nombor setiap satu.
 - Satu shot. Jangan potong. Bingkai akhir mesti sama dengan bingkai pertama.
 - Komputer guna kad grafik masa render. Perlu internet untuk font dan three.js.

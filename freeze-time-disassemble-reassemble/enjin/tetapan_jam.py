@@ -3,7 +3,7 @@
 
 ADEGAN = "benda"
 NAMA = "jam-automatik"
-PANJANG = 31.5
+PANJANG = 42.3
 SAIZ = 1.75                     # besar benda atas lantai (tajuk selebar 3.35)
 
 TAJUK = [["DALAM JAM", 1], ["AUTOMATIK", 1], ["ADA APA?", 2]]
@@ -12,7 +12,7 @@ WARNA = dict(tajuk="#f3f3ee", tajuk2="#ffc83d", tulisan="#ffffff", nombor="#ffc8
 
 # MASA: masuk = benda sampai | beku = lampu jadi gelap | buka, cantum = (mula, tamat) | hidup = lampu terang balik, kemudian benda pergi
 #   jalan = [mula, tamat, laju mesin]. 1 = laju sebenar. Gear laju sikit, roda imbang perlahan supaya nampak sauh lepaskan gigi satu-satu
-MASA = dict(masuk=1.5, beku=2.4, buka=(4.2, 7.2), cantum=(24.8, 27.6), hidup=28.1, jalan=[[8.2, 11.2, 1], [12.4, 16.1, 3], [16.2, 20.3, .14], [20.6, 24.4, 1]])
+MASA = dict(masuk=1.5, beku=2.4, buka=(4.2, 7.2), cantum=(35.6, 38.4), hidup=38.9, jalan=[[8.2, 12.6, 1], [13.6, 18.9, 3], [19.0, 29.4, .14], [29.7, 35.2, 1]])
 
 # BAHAGIAN: dari atas ke bawah. rapat = tempat masa bercantum, keluar = sejauh mana dia bergerak masa terbuka. y ialah atas-bawah
 #   Satu bahagian boleh ada beberapa bentuk dalam isi=[...]. Ukuran bebas (contoh ni sentimeter), engine besarkan ikut SAIZ
@@ -36,7 +36,7 @@ BAHAGIAN = [
  dict(nama="dail", rapat=[0, .24, 0], keluar=[0, 1.35, 0], isi=[dict(bentuk="silinder", jejari=1.7, tebal=.05, warna="#123a5e", kemas="cat"), dict(bentuk="cincin", jejari=1.7, dalam=1.58, tebal=.07, warna="#0c2a45", kemas="cat"), dict(bentuk="cincin", jejari=.62, dalam=.6, tebal=.06, warna=E_, kemas="logam"), *_tanda(1.36, 0)]),
  # Dari sini jentera sebenar, dibina dalam jentera_jam.py. pasang = laras spring turun dan berkait dengan gear sebelum mesin jalan
  dict(nama="plat", rapat=[0, 0, 0], keluar=[0, .85, 0], isi=jj.plat_utama("bahan/tarikh.png")),
- dict(nama="spring", rapat=[jj.LARAS[0], -.14, -jj.LARAS[1]], keluar=[0, .42, 0], tengok=.62, pasang=["gear", 11.8, 12.7], isi=jj.laras()),
+ dict(nama="spring", rapat=[jj.LARAS[0], -.14, -jj.LARAS[1]], keluar=[0, .42, 0], tengok=.62, pasang=["gear", 13.0, 13.9], isi=jj.laras()),
  dict(nama="gear", rapat=[0, -.14, 0], keluar=[0, -.35, 0], tengok=.7, isi=jj.jentera()),
  dict(nama="skru", rapat=[0, -.36, 0], keluar=[0, -.55, 0], isi=jj.skru_jambatan()),
  dict(nama="rotor", rapat=[0, -.38, 0], keluar=[0, -1.1, 0], tengok=.5, titik=[0, .03, 1.3], isi=jj.automatik()),
@@ -47,12 +47,13 @@ BAHAGIAN = [
 ]
 
 # LABEL: [nama atas skrin, mula, tamat, nama bahagian, [[nombor, akhiran, keterangan, saat nombor naik]]]. Engine cari titik dan kamera sendiri
-# Tambahan pilihan di hujung label: dict(titik=[x, y, z] tempat garisan kena, kamera=0.6 lebih dekat)
+# Tambahan pilihan di hujung label: dict(titik=[x, y, z] tempat garisan kena, kamera=0.6 lebih dekat, fungsi="satu atau dua ayat: apa kerja bahagian ni")
 LABEL = [
- ["SPRING UTAMA", 8.0, 11.4, "spring", [[38, " jam", "simpan tenaga bila penuh", 8.5]]],
- ["GEAR", 12.7, 16.0, "gear", [[25, " biji", "batu permata", 13.2]], dict(titik=[-.347, -.1, .316], kamera=.92)],
- ["RODA IMBANG", 16.5, 20.1, "gear", [[28800, "", "ayunan sejam", 17.0]], dict(titik=[.053, .02, -.829], kamera=.6)],
- ["ROTOR", 20.8, 24.2, "rotor", [[360, "°", "pusing ikut gerak tangan", 21.3]], dict(titik=[0, .03, .12], kamera=1.05)],
+ ["SPRING UTAMA", 8.0, 12.8, "spring", [[38, " jam", "tahan lepas jam ditanggalkan", 9.7]], dict(fungsi="Punca kuasa jam. Bila spring ni mengembang, dia pusingkan semua gear.")],
+ ["GEAR", 13.9, 18.8, "gear", [[25, " biji", "batu permata kurangkan geseran", 15.6]], dict(titik=[-.347, -.1, .316], kamera=.92, fungsi="Hantar kuasa spring ke jarum jam, minit dan saat pada kelajuan berlainan.")],
+ ["SAUH", 19.4, 24.1, "gear", [[8, " kali", "tahan dan lepas dalam sesaat", 21.1]], dict(titik=[-.166, .07, -.5425], kamera=.3, fungsi="Tahan gear dan lepaskan gigi dia satu-satu, supaya spring tak habis sekaligus.")],
+ ["RODA IMBANG", 24.7, 29.2, "gear", [[28800, "", "ayunan sejam", 26.2]], dict(titik=[.053, .02, -.829], kamera=.6, fungsi="Berayun kiri kanan sama laju. Setiap ayunan gerakkan sauh, jadi jarum jalan tepat.")],
+ ["ROTOR", 29.9, 35.0, "rotor", [[2, " arah", "pusing ke mana pun, spring diketatkan", 31.8]], dict(titik=[0, .03, .12], kamera=1.05, fungsi="Pusing bila tangan bergerak, dan ketatkan spring. Sebab tu tak perlu bateri.")],
 ]
 
 SUARA, POTONG = None, None

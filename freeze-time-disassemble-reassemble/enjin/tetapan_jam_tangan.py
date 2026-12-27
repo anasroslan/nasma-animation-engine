@@ -5,7 +5,7 @@ import copy
 
 ADEGAN = "klip"
 NAMA = "jam-atas-tangan"
-PANJANG = 29.9
+PANJANG = 40.7
 WARNA = dict(tajuk="#f3f3ee", tajuk2="#ffc83d", tulisan="#ffffff", nombor="#ffd36a", siap="#5dff9a", gelap="#1c2733", sorot="#ffd9a0", lantai="#3b4048")
 
 # KLIP: klip menegak, benda tu nampak jelas masa beku. mula, beku = saat dalam klip asal. Masa di hujung, klip yang sama jalan ke belakang supaya video berulang
@@ -16,7 +16,7 @@ KLIP = dict(fail="../produk-saya/klip-jam.mp4", mula=0.2, beku=1.64, perlahan=.9
             atas=(864, 1402), kanan=(679, 1239), bawah=(880, 1052), kiri=(1070, 1215), jejari=1.62, tinggi=.26,
             padam=[(815, 1255, 915, 1322)], dekat=23, luas=37, regang=2.3, tiang=[0, .9, 4], kabur=.35, gelap=.6, dedah=1.2)
 # jalan = [mula, tamat, laju mesin]. 1 = laju sebenar. Gear dilajukan supaya nampak semua berkait, roda imbang diperlahankan supaya nampak sauh lepaskan gigi satu-satu
-MASA = dict(masuk=.5, beku=2.1, buka=(3.5, 6.5), cantum=(24.0, 26.8), hidup=28.0, jalan=[[7.4, 10.4, 1], [11.6, 15.3, 3], [15.4, 19.5, .14], [19.8, 23.6, 1]])
+MASA = dict(masuk=.5, beku=2.1, buka=(3.5, 6.5), cantum=(34.8, 37.6), hidup=38.8, jalan=[[7.4, 11.8, 1], [12.8, 18.1, 3], [18.2, 28.6, .14], [28.9, 34.4, 1]])
 
 _E, _K = "#cdb288", "#d6cfc2"
 B_ = {b["nama"]: copy.deepcopy(b) for b in BAHAGIAN}
@@ -35,16 +35,17 @@ B_["badan"]["isi"] = [dict(bentuk="putar", profil=[[1.74, -.38], [1.90, -.38], [
 B_["kaca"]["isi"] = [dict(bentuk="silinder", jejari=1.72, tebal=.1, warna="#fff6e8", kemas="kaca"), dict(bentuk="cincin", jejari=1.73, dalam=1.69, tebal=.1, warna="#6f6c66", kemas="logam")]
 # jarak = selang dari bahagian di bawahnya masa terbuka. diam = kekal atas tangan. kamera = lebih kecil lebih dekat
 for n, j in dict(rotor=.5, skru=.75, gear=.8, spring=1.15, plat=.95, dail=.85, jarum=.6, bezel=.7, kaca=.55).items(): B_[n]["jarak"] = j
-B_["spring"]["pasang"] = ["gear", 11.0, 11.9]
+B_["spring"]["pasang"] = ["gear", 12.2, 13.1]
 B_["badan"]["diam"] = B_["penutup"]["diam"] = True
 B_["penutup"]["isi"] = [dict(bentuk="silinder", jejari=1.86, tebal=.1, warna="#2c2a28", kemas="plastik", bayang=False)] + [dict(bentuk="cincin", jejari=r, dalam=r-.03, tebal=.12, warna="#4a4743", kemas="plastik", bayang=False) for r in (1.6, 1.15, .7)]
 BAHAGIAN = list(B_.values())
 
 LABEL = [
- ["SPRING UTAMA", 7.2, 10.6, "spring", [[38, " jam", "simpan tenaga bila penuh", 7.7]]],
- ["GEAR", 11.9, 15.2, "gear", [[25, " biji", "batu permata", 12.4]], dict(titik=[-.347, -.1, .316], kamera=.92)],
- ["RODA IMBANG", 15.7, 19.3, "gear", [[28800, "", "ayunan sejam", 16.2]], dict(titik=[.053, .02, -.829], kamera=.6)],
- ["ROTOR", 20.0, 23.4, "rotor", [[360, "°", "pusing ikut gerak tangan", 20.5]], dict(titik=[0, .03, .12], kamera=1.05)],
+ ["SPRING UTAMA", 7.2, 12.0, "spring", [[38, " jam", "tahan lepas jam ditanggalkan", 8.9]], dict(fungsi="Punca kuasa jam. Bila spring ni mengembang, dia pusingkan semua gear.")],
+ ["GEAR", 13.1, 18.0, "gear", [[25, " biji", "batu permata kurangkan geseran", 14.8]], dict(titik=[-.347, -.1, .316], kamera=.92, fungsi="Hantar kuasa spring ke jarum jam, minit dan saat pada kelajuan berlainan.")],
+ ["SAUH", 18.6, 23.3, "gear", [[8, " kali", "tahan dan lepas dalam sesaat", 20.3]], dict(titik=[-.166, .07, -.5425], kamera=.3, fungsi="Tahan gear dan lepaskan gigi dia satu-satu, supaya spring tak habis sekaligus.")],
+ ["RODA IMBANG", 23.9, 28.4, "gear", [[28800, "", "ayunan sejam", 25.4]], dict(titik=[.053, .02, -.829], kamera=.6, fungsi="Berayun kiri kanan sama laju. Setiap ayunan gerakkan sauh, jadi jarum jalan tepat.")],
+ ["ROTOR", 29.1, 34.2, "rotor", [[2, " arah", "pusing ke mana pun, spring diketatkan", 31.0]], dict(titik=[0, .03, .12], kamera=1.05, fungsi="Pusing bila tangan bergerak, dan ketatkan spring. Sebab tu tak perlu bateri.")],
 ]
 # detik = satu bunyi detik jam. Engine letak satu detik setiap kali sauh berhentak, ikut MASA jalan
 BUNYI = dict(buka="bahan/buka.mp3", cantum="bahan/cantum.mp3", detik="bahan/detik.mp3", masuk=None, dengung=None, pergi=None)
