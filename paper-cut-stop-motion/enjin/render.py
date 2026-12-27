@@ -12,8 +12,8 @@ def klip(p):
 
 def buka(p, h, nama):
     KERJA.mkdir(exist_ok=True); f = KERJA / f"{nama}.html"; f.write_text(h, encoding="utf-8")
-    b = p.chromium.launch(channel="chrome", args=["--allow-file-access-from-files", "--ignore-gpu-blocklist", "--enable-gpu"]); g = b.new_page(viewport={"width": 540, "height": 960}, device_scale_factor=2)
-    g.add_init_script("addEventListener('error',e=>window.ralat=window.ralat||e.message);addEventListener('unhandledrejection',e=>window.ralat=window.ralat||String(e.reason&&e.reason.stack||e.reason))"); g.goto(f.as_uri()); g.wait_for_function("window.ok===1||window.ralat", timeout=90000); r = g.evaluate("window.ralat")
+    b = p.chromium.launch(channel="chrome", args=["--allow-file-access-from-files", "--ignore-gpu-blocklist", "--enable-gpu"]); g = b.new_page(viewport={"width": 540, "height": 960}, device_scale_factor=2); g.set_default_timeout(120000)
+    g.add_init_script("addEventListener('error',e=>window.ralat=window.ralat||e.message);addEventListener('unhandledrejection',e=>window.ralat=window.ralat||String(e.reason&&e.reason.stack||e.reason))"); g.goto(f.as_uri()); g.wait_for_function("window.ok===1||window.ralat", timeout=180000); r = g.evaluate("window.ralat")
     if r: raise SystemExit(f"Ralat dalam animation: {r}")
     return b, g
 

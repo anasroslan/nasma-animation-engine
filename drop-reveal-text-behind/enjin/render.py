@@ -28,7 +28,7 @@ def sedia(t, saat=None): f = pecah(t); return f, orang.scan(t, f, saat)
 
 def buka(p, h, nama):
     KERJA.mkdir(exist_ok=True); f = KERJA / f"{nama}.html"; f.write_text(h, encoding="utf-8")
-    b = p.chromium.launch(channel="chrome", args=["--allow-file-access-from-files"]); g = b.new_page(viewport={"width": 540, "height": 960}, device_scale_factor=2)
+    b = p.chromium.launch(channel="chrome", args=["--allow-file-access-from-files"]); g = b.new_page(viewport={"width": 540, "height": 960}, device_scale_factor=2); g.set_default_timeout(120000)
     g.on("pageerror", lambda e: print("RALAT", e)); g.goto(f.as_uri()); g.wait_for_function("window.ok===1", timeout=40000); return b, g
 
 def gambar(t, saat, folder):
