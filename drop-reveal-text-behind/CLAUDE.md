@@ -1,0 +1,35 @@
+# Arahan untuk Claude
+
+Folder ni ada satu animation: **Drop Reveal + Text Behind**. Satu benda jatuh, pecah dan buka babak baru. Perkataan besar naik dari belakang orang atau produk. Tugas kau: buat video yang sama untuk produk pengguna. Bercakap dalam Bahasa Melayu yang mudah.
+
+## Fail
+- `PRODUK.md`: borang pengguna. `produk-saya/`: bahan pengguna.
+- `enjin/tetapan.py`: contoh Serum Seri, dan penerangan setiap tetapan.
+- `enjin/buat.py`: jalankan `semak`, `video` atau `ayat`.
+- `enjin/orang.py`: scan benda paling besar di tengah klip (orang atau produk), potong bentuk dia, dan letak perkataan di belakang dia.
+- `enjin/animation.py`, `render.py`, `bunyi.py`, `warna.py`, `orang.py`: enjin. Jangan ubah, kecuali pengguna minta bentuk benda jatuh yang belum ada.
+- `enjin/bahan/`: bahan contoh Serum Seri. Untuk rujukan sahaja, jangan guna dalam iklan pengguna.
+
+## Cara kerja
+1. Semak Python 3, ffmpeg dan Google Chrome ada. Jalankan `pip install -r requirements.txt`. Kalau ada yang kurang, beritahu pengguna dan minta izin sebelum pasang.
+2. Baca `PRODUK.md` dan tengok isi `produk-saya`. Tanya benda penting yang kosong. Jangan reka harga, kelebihan, testimoni atau fakta.
+3. Kalau storyboard belum ada, cadangkan dulu: apa yang berlaku setiap babak dan ayat yang disebut. Tunggu pengguna setuju.
+4. Salin `enjin/tetapan.py` jadi `enjin/tetapan_saya.py`. Ubah salinan tu sahaja. Laluan bahan pengguna: `../produk-saya/1.mp4`.
+5. Kalau ada suara, jalankan `python enjin/buat.py ayat produk-saya/suara.wav`. Babak dan kapsyen mesti ikut masa ayat tu. Kalau belum ada suara, guna `SUARA = None`.
+6. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dan betulkan sendiri dulu:
+   - Perkataan tak terkeluar di tepi. Perkataan panjang perlu saiz lebih kecil.
+   - Mula dengan `perkataan=("...", "auto", "auto", ...)` dan `anjak="auto"`. Engine cari bahagian atas orang atau produk dan pilih saiz sendiri. Lepas tu laraskan dengan nombor kalau perlu.
+   - Semak `babak N: orang` atau `produk` yang engine tulis. Kalau tersilap, tambah `depan="orang"` atau `depan="produk"` dalam babak tu.
+   - Bahagian bawah perkataan duduk sikit di belakang kepala atau produk, dan masih boleh dibaca. Tengok tepi rambut, tudung dan produk: potongan mesti kemas.
+   - Tulisan mesti kontra dengan background. Engine pilih warna sendiri dan tulis nilai kontra setiap babak. Kalau keluar KURANG, betulkan sebelum tunjuk. Tengok gambar juga, jangan percaya nombor sahaja.
+   - Tiada bahan contoh Serum Seri yang tertinggal: jenama, logo, warna, kapsyen, klip.
+   - Ekspresi orang kena dengan cerita: ada masalah guna `suram`, dah selesai guna `cerah`.
+7. Tunjuk gambar semak kepada pengguna. Bila dia setuju, jalankan `python enjin/buat.py video tetapan_saya`.
+
+## Ingat
+- Bilangan babak bebas. Tak perlu sepuluh.
+- Klip paling cantik ada ruang kosong di atas kepala atau produk, dan kamera yang diam. Tudung, topi, apa-apa warna rambut dan background gelap pun boleh. Background yang terlalu sibuk buat perkataan susah dibaca: beritahu pengguna dan cadangkan klip lain.
+- Scan kali pertama perlukan internet untuk muat turun model (kira-kira 35 MB). Lepas tu ia disimpan. Scan jalan dalam komputer pengguna, klip tak dihantar keluar.
+- `anjak` hanya untuk dinding kosong. Ia pantulkan bahagian atas gambar, jadi benda di belakang akan nampak berulang.
+- `BUNYI_LETAK = None` kalau tiada babak produk diletak atas meja.
+- Perlu internet masa render, untuk font.

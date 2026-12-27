@@ -1,0 +1,46 @@
+# Jadikan animation sebagai gambar dan video. Jangan ubah.
+import subprocess, pathlib, hashlib, shutil
+import animation, orang
+SINI = pathlib.Path(__file__).parent; HASIL = SINI.parent / "hasil"; KERJA = SINI / "_kerja"; FPS = 30
+
+def pecah(t):
+    """Pecahkan setiap klip jadi gambar 1080 x 1920, sekali sahaja."""
+    o = {}
+    for b in t.BABAK:
+        k = b["klip"]; p = (SINI / k).resolve()
+        if not p.exists(): raise SystemExit(f"Klip tak jumpa: {p}")
+        d = KERJA / "klip" / (p.stem + "-" + hashlib.md5(f"{p}{p.stat().st_size}{p.stat().st_mtime}".encode()).hexdigest()[:8])
+        if not (d / "siap").exists():
+            shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-vf", f"fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920", "-q:v", "2", str(d / "%04d.jpg")], check=True); (d / "siap").touch()
+        o[k] = (d.as_uri(), len(list(d.glob("*.jpg"))))
+    return o
+
+def sedia(t, saat=None): f = pecah(t); return f, orang.scan(t, f, saat)
+
+def buka(p, h, nama):
+    KERJA.mkdir(exist_ok=True); f = KERJA / f"{nama}.html"; f.write_text(h, encoding="utf-8")
+    b = p.chromium.launch(channel="chrome", args=["--allow-file-access-from-files"]); g = b.new_page(viewport={"width": 540, "height": 960}, device_scale_factor=2)
+    g.on("pageerror", lambda e: print("RALAT", e)); g.goto(f.as_uri()); g.wait_for_function("window.ok===1", timeout=40000); return b, g
+
+def gambar(t, saat, folder):
+    from playwright.sync_api import sync_playwright
+    folder.mkdir(parents=True, exist_ok=True)
+    h = animation.halaman(t, *sedia(t, saat))
+    with sync_playwright() as p:
+        b, g = buka(p, h, "semak")
+        for i, s in enumerate(saat, 1): g.evaluate(f"go({s})"); g.screenshot(path=str(folder / f"{i:02d}-saat-{s:.1f}.jpg"), type="jpeg", quality=90)
+        b.close()
+
+def bahagian(t, i, n):
+    from playwright.sync_api import sync_playwright
+    N = round(t.PANJANG * FPS); a, z = N * i // n, N * (i + 1) // n; keluar = KERJA / f"bahagian{i}.mp4"
+    h = animation.halaman(t, *sedia(t))
+    with sync_playwright() as p:
+        b, g = buka(p, h, f"video{i}")
+        ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-threads", "2", "-pix_fmt", "yuv420p", "-crf", "17", "-preset", "veryfast", str(keluar)], stdin=subprocess.PIPE)
+        for k in range(a, z):
+            g.evaluate(f"go({k / FPS})"); ff.stdin.write(g.screenshot(type="jpeg", quality=93))
+            if (k - a) % 150 == 0: print(f"bahagian {i + 1}: {k - a}/{z - a}", flush=True)
+        ff.stdin.close(); ff.wait(); b.close()
+    if ff.returncode: raise SystemExit("ffmpeg gagal")
