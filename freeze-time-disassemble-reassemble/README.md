@@ -10,6 +10,8 @@ Satu shot dari mula sampai habis. Gambar akhir sama dengan gambar pertama, jadi 
 
 **Sesuai untuk:** kereta, motor, jam, telefon, kamera, mesin kopi, penapis air, aircond, alat dapur, perabot pasang sendiri, pam, mesin jahit.
 
+[Tengok video](https://drive.google.com/file/d/1j43mN6pLPkykZDhuoNvRlqtWsjE-MdhM/view)
+
 ## Cara guna
 
 1. Isi `PRODUK.md`.

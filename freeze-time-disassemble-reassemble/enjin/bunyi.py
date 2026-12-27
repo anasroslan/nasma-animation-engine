@@ -72,6 +72,7 @@ def benda(t,m,M,letak):
             j=i/max(1,n-1) if naik>0 else 1-i/max(1,n-1); mula=s+(e-s-sb)*j; tt=mula+sb*(.2 if naik>0 else .86); urut=i if naik>0 else n-1-i
             letak(ketuk(x,K[urut%len(K)],.26,.85+.05*i if naik>0 else 1.2-.04*urut),tt,-8 if naik>0 else -6.5,(-.35+.7*i/max(1,n-1)))
     if b.get("pergi"): x=fail(b["pergi"]); x=x/np.abs(x).max(); letak(hujung(x[:int((m.DUR-Q["hidup"])*SR)],.4,.8),Q["hidup"],-9)
+    for f,kuat,env in b.get("kerja",[]): y,a,db=latar(fail(f),env[0][0],env[-1][0],kuat,env); letak(y,a,db)
     for q in b.get("tambah",[]): x=fail(q[0]); x=x/np.abs(x).max(); letak(hujung(x,.02,.3),q[1],q[2] if len(q)>2 else -12)   # [fail, saat, kuat dB]
 
 def campur(t,m,keluar):

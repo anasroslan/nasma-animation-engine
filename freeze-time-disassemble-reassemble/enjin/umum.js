@@ -37,7 +37,7 @@ function binaBenda(){O.b=new THREE.Group();S.add(O.b);T_.BAHAGIAN.forEach((b,i)=
  let bw=1e9,at=-1e9,lb=0;for(const x of B){const c=x.rapat.clone().add(x.keluar).add(x.c);bw=Math.min(bw,(c.y-x.s.y/2)*O.sk);at=Math.max(at,(c.y+x.s.y/2)*O.sk);lb=Math.max(lb,(Math.hypot(c.x,c.z)+Math.max(x.s.x,x.s.z)*.5)*O.sk)}O.y0=-O.tapak+.02;O.y1=Math.max(.35-bw,O.y0);O.tengah=O.y1+(at+bw)/2;O.tg=at-bw;O.lb=lb;binaKamera()}
 let KJ;const arah=(a,b)=>P(sin(a)*cos(b),sin(b),cos(a)*cos(b));
 function binaKamera(){const f=k=>Math.tan(k*PI/360),pn=(tg,lb,fv)=>Math.max((tg*.5+.1)/(f(fv)*.82),(lb+.08)/(f(fv)*VW/VH*.88)),k=[],tb=(t,p,s,fv)=>k.push([t,p.x,p.y,p.z,s.x,s.y,s.z,fv]);
- const ATAS=[P(0,9.6,-1.0),P(0,0,-1.35),42],ttp=P(0,(O.y0+O.y1)/2,0),luas=pn(O.tg,O.lb,40),jd=pn(O.k,O.k*.56,40)*1.12;
+ const ATAS=[P(0,9.6,-1.0),P(0,0,-1.35),42],ttp=P(0,O.y1*.9+O.y0*.1,0),luas=pn(O.tg,O.lb,40),jd=pn(O.k,O.k*.56,40)*1.12;
  tb(0,...ATAS);tb(M.beku-.5,P(0,9.35,-.98),ATAS[1],42);tb((M.beku+M.buka[0])/2+.2,P(-1.2,4.6,4.2),P(0,.8,-.2),41);tb(M.buka[0]+.1,ttp.clone().addScaledVector(arah(-.62,.34),jd),ttp,40);
  const tg=P(0,O.tengah,0),lu=a=>tg.clone().addScaledVector(arah(a,.30),luas+O.lb*.6);tb(M.buka[1]+.1,lu(-.5),tg,40);
  const LB=LABEL.filter(x=>x[3]);let ha=-.5;LB.forEach(([n,a,b,p],i)=>{const x=B.find(q=>q.b.nama==p);if(!x)throw new Error('LABEL sebut bahagian yang tiada: '+p);const c=pusat(x,1),s=x.s.clone().multiplyScalar(O.sk),lbr=Math.hypot(s.x,s.z)*.5,jr=Math.max(pn(s.y,lbr,38)*1.04,1.0),ty=x.b.tengok??(s.y<lbr*.5?.62:.30),w=i%2?1:-1;tb(a+.55,c.clone().addScaledVector(arah(w*.42,ty),jr),c.clone().add(P(0,-.02*jr,0)),38);tb(b-.1,c.clone().addScaledVector(arah(w*.12,ty+.04),jr*.94),c.clone().add(P(0,-.02*jr,0)),38);ha=w*.12});
@@ -55,5 +55,6 @@ function kamera(t,i,n){O.b.position.z=jarak(t);const sp=SPD(t);for(const x of B)
  const pus=P(0,O.b.position.y,0),lj=Math.max(3.2,O.tg);bayang(sun,lj,60);bayang(dom,lj,60);const q=i*2.39996,rs=Math.sqrt((i+.5)/n)*L(.05,.12,gelap),x=P(1,0,0).cross(SN).normalize(),y=SN.clone().cross(x);sun.target.position.copy(pus);sun.position.copy(SN).addScaledVector(x,cos(q)*rs).addScaledVector(y,sin(q)*rs).multiplyScalar(25).add(pus);const f=(i*.618034)%1,wy=.10+.90*((i+.5)/n),s=Math.sqrt(1-wy*wy);dom.target.position.copy(pus);dom.position.set(cos(f*6.283)*s*25,wy*25,sin(f*6.283)*s*25).add(pus)}
 // hujung garisan label: tepi atas bahagian tu, dari arah kamera
 const TITIK=n=>{const x=B.find(q=>q.b.nama==n);if(x.b.titik)return P(...x.b.titik).add(x.rapat).add(x.keluar).multiplyScalar(O.sk).add(P(0,O.y1,0));const c=pusat(x,1),u=P().setFromMatrixColumn(C.matrixWorld,0),l=Math.max(x.s.x,x.s.z)*.5*O.sk;return c.addScaledVector(u,l*.35).addScaledVector(P().subVectors(P(C.position.x,c.y,C.position.z),c).normalize(),-l*.85*(x.s.y<l?1:0)).add(P(0,x.s.y*.5*O.sk,0))};
+document.head.insertAdjacentHTML('beforeend','<style>#tk{isolation:isolate}#tk::before{content:"";position:absolute;z-index:-1;inset:-70px -44px -220px;background:linear-gradient(#0c142000,#0c1420c8 48%)}</style>');
 const METER=t=>[0,0,false];
 muatGambar().then(()=>mula(()=>{binaLantai();binaBenda()})).catch(e=>{window.ralat=e.stack||String(e)});
