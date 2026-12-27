@@ -15,6 +15,7 @@ Engine animation untuk buat video produk anda dengan Claude Code. Setiap folder 
 | [![Bento Grid Morph + Counter + Lid Reveal](bento-grid-morph-counter-lid-reveal/gambar.jpg)<br>**Bento Grid Morph + Counter + Lid Reveal**](bento-grid-morph-counter-lid-reveal) | Kuih raya, hamper, promosi bermusim, tempahan terhad, tiket, menu, pakej servis |
 | [![Exploded View + Sound Wave](exploded-view-sound-wave/gambar.jpg)<br>**Exploded View + Sound Wave**](exploded-view-sound-wave) | Earbud, speaker, power bank, jam, tilam, kasut, penapis air, kipas, topi keledar |
 | [![Evidence Board + Red String + CCTV](evidence-board-red-string-cctv/gambar.jpg)<br>**Evidence Board + Red String + CCTV**](evidence-board-red-string-cctv) | Makanan yang laju habis, snek, barang yang selalu hilang, perangkap tikus, CCTV, kunci, servis cuci |
+| [![Freeze Time + Disassemble + Reassemble](freeze-time-disassemble-reassemble/gambar.jpg)<br>**Freeze Time + Disassemble + Reassemble**](freeze-time-disassemble-reassemble) | Kereta, motor, jam, telefon, kamera, mesin kopi, penapis air, aircond, perabot pasang sendiri |
 
 ## Cara ambil satu animation
 

@@ -1,0 +1,26 @@
+# Borang
+
+Isi borang ni, letak bahan dalam folder `produk-saya`, kemudian suruh Claude buat video.
+Kalau ada yang tak pasti, biar kosong. Claude akan tanya.
+
+## Benda anda
+- Benda apa, model apa:
+- Jenama anda (kalau video jual produk):
+- Warna dan bahan luar dia:
+- Apa yang anda nak orang tahu lepas tengok:
+
+## Tajuk
+- Tiga baris pendek yang dicat atas lantai (contoh: DALAM JAM / AUTOMATIK / ADA APA?):
+
+## Bahagian, dari atas ke bawah
+- Nama setiap bahagian, bentuk, warna, dan besar dia:
+- Tiga hingga enam bahagian yang nak diterangkan:
+- Nombor teknikal setiap satu (laju, tekanan, suhu, berat), dan dari mana nombor tu:
+
+## Narrator
+- Skrip (atau biar Claude draf dulu):
+
+## Bahan dalam `produk-saya`
+- Gambar bahagian dalam, manual, atau lukisan dari kilang
+- Bunyi: `buka.mp3`, `cantum.mp3`, dan bunyi benda tu bergerak (pilihan)
+- Suara: `suara.mp3` (pilihan)
