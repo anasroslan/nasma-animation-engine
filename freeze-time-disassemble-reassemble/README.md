@@ -12,6 +12,8 @@ Satu shot dari mula sampai habis. Gambar akhir sama dengan gambar pertama, jadi 
 
 [Tengok video](https://drive.google.com/file/d/1j43mN6pLPkykZDhuoNvRlqtWsjE-MdhM/view)
 
+Ada klip orang guna benda anda? Animation ni boleh mula dari klip tu: masa berhenti, dan benda di tangan dia terbuka.
+
 ## Cara guna
 
 1. Isi `PRODUK.md`.

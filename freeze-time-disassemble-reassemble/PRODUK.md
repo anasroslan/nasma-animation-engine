@@ -21,6 +21,7 @@ Kalau ada yang tak pasti, biar kosong. Claude akan tanya.
 - Skrip (atau biar Claude draf dulu):
 
 ## Bahan dalam `produk-saya`
-- Gambar bahagian dalam, manual, atau lukisan dari kilang
+- Gambar bahagian dalam, manual, atau lukisan dari kilang (penting kalau ada gear, motor atau skru)
+- Klip orang guna benda tu: `klip.mp4`, menegak, 5 saat, benda tu nampak jelas (pilihan)
 - Bunyi: `buka.mp3`, `cantum.mp3`, dan bunyi benda tu bergerak (pilihan)
 - Suara: `suara.mp3` (pilihan)

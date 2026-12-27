@@ -72,6 +72,12 @@ def benda(t,m,M,letak):
             j=i/max(1,n-1) if naik>0 else 1-i/max(1,n-1); mula=s+(e-s-sb)*j; tt=mula+sb*(.2 if naik>0 else .86); urut=i if naik>0 else n-1-i
             letak(ketuk(x,K[urut%len(K)],.26,.85+.05*i if naik>0 else 1.2-.04*urut),tt,-8 if naik>0 else -6.5,(-.35+.7*i/max(1,n-1)))
     if b.get("pergi"): x=fail(b["pergi"]); x=x/np.abs(x).max(); letak(hujung(x[:int((m.DUR-Q["hidup"])*SR)],.4,.8),Q["hidup"],-9)
+    if b.get("detik"):   # satu detik setiap kali sauh berhentak, ikut MASA.jalan. Sebelum beku dan selepas hidup, laju sebenar
+        x=fail(b["detik"]); K=ketukan(x); hz=2*getattr(t,"MESIN",{}).get("hz",4); T=np.arange(int(m.DUR*1000))/1000; sm=lambda a,z: (lambda u: u*u*(3-2*u))(np.clip((T-a)/(z-a),0,1))
+        jalan=lambda J: sum(l*sm(p,p+.5)*(1-sm(q-.5,q)) for p,q,l in J)+0*T
+        for J,db in ((Q.get("jalan",[]),-13),([[-1,Q["beku"]+.25,1],[Q["hidup"],m.DUR+1,1]],-19)):
+            v=jalan(J); n=np.floor(np.cumsum(v)/1000*hz)
+            for c,i in enumerate(np.nonzero(np.diff(n)>0)[0]): letak(ketuk(x,K[c%len(K)],.10,1 if c%2 else .94),T[i],db-(9 if v[i]>1.5 else 0)-4*max(0,1-T[i]/.6)-(4 if J[0][0]<0 and T[i]>m.DUR-.6 else 0))
     for f,kuat,env in b.get("kerja",[]): y,a,db=latar(fail(f),env[0][0],env[-1][0],kuat,env); letak(y,a,db)
     for q in b.get("tambah",[]): x=fail(q[0]); x=x/np.abs(x).max(); letak(hujung(x,.02,.3),q[1],q[2] if len(q)>2 else -12)   # [fail, saat, kuat dB]
 

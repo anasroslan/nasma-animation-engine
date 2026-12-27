@@ -1,5 +1,5 @@
 # Jadikan animation sebagai gambar dan video. Jangan ubah.
-import subprocess, pathlib
+import subprocess, pathlib, time
 from asas import KERJA, HASIL
 FPS = 30; A = ["--ignore-gpu-blocklist", "--enable-gpu", "--allow-file-access-from-files"]
 def buka(p, f, nama, sampel):
@@ -25,7 +25,16 @@ def bahagian(f, m, i, n, sampel=24):
         b, g = buka(p, f, str(i), sampel)
         ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "medium", str(keluar)], stdin=subprocess.PIPE)
         for k in range(a, z):
-            s = k/FPS; c = m.cerita(s); g.evaluate(f"go({c},{(m.cerita(s+.01)-c)/.01})"); ff.stdin.write(g.screenshot(type="jpeg", quality=96))
+            s = k/FPS; c = m.cerita(s); L = (m.cerita(s+.01)-c)/.01
+            for cuba in range(4):   # kad grafik tersangkut: buka semula pelayar, sambung dari gambar yang sama
+                try: g.evaluate(f"go({c},{L})"); gb = g.screenshot(type="jpeg", quality=96, timeout=60000); break
+                except Exception as e:
+                    if cuba == 3: raise
+                    print(f"bahagian {i+1}: buka semula pelayar pada gambar {k-a}", flush=True); time.sleep(5)
+                    try: b.close()
+                    except Exception: pass
+                    b, g = buka(p, f, str(i), sampel)
+            ff.stdin.write(gb)
             if (k-a) % 90 == 0: print(f"bahagian {i+1}: {k-a}/{z-a}", flush=True)
         ff.stdin.close(); ff.wait(); r = g.evaluate("window.ralat"); b.close()
     if ff.returncode or r: raise SystemExit(f"Render tak siap: {r}")

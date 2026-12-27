@@ -37,8 +37,8 @@ def warna(t):
         if b != W[n]: LAPOR.append(f"{n} {W[n]} jadi {b}"); W[n] = b
     return W
 def halaman(t):
-    m = masa(t); L = [[n, a, b, p, [list(x) for x in d]] for n, a, b, p, d in t.LABEL]
-    for n, a, b, p, d in L:
+    m = masa(t); L = [[n, a, b, p, [list(x) for x in d], *o] for n, a, b, p, d, *o in t.LABEL]
+    for n, a, b, p, d, *_ in L:
         if len(d) > 2: raise SystemExit(f"{n}: paling banyak dua nombor.")
         for x in d:
             if not a <= x[3] < b: raise SystemExit(f"{n}: nombor {x[0]} naik pada {x[3]}, di luar {a} hingga {b}.")
@@ -53,12 +53,13 @@ def halaman(t):
                 d["gambar"] = f.as_uri()
             if "isi" in d: d["isi"] = [alamat(x) for x in d["isi"]]
             return d
-        T.update(BAHAGIAN=[alamat(b) for b in t.BAHAGIAN], MASA=t.MASA, SAIZ=getattr(t, "SAIZ", 2.0), CAT=400)
+        T.update(BAHAGIAN=[alamat(b) for b in t.BAHAGIAN], MASA=t.MASA, SAIZ=getattr(t, "SAIZ", 2.0), MESIN=getattr(t, "MESIN", {}), CAT=400)
         js = '<script src="../umum.js"></script>' + ('<script src="../bentuk_saya.js"></script>' if (SINI / "bentuk_saya.js").exists() else "")
+        if t.ADEGAN == "klip": import klip; q = klip.siap(t); T["KLIP_"] = {**{k: v for k, v in t.KLIP.items() if k in ("dekat", "luas", "kabur", "gelap", "dedah", "rona", "tiang", "regang", "tajuk", "tajuk2")}, **q}; js += '<script src="../klip.js"></script>'
     h = (SINI / "halaman.html").read_text(encoding="utf-8").replace("/*TETAPAN*/", json.dumps(T, ensure_ascii=False).replace("</", "<\\/")).replace("/*ADEGAN*/", js).replace("/*UNIT*/", t.METER["unit"])
     KERJA.mkdir(exist_ok=True); f = KERJA / f"{t.NAMA}.html"; f.write_text(h, encoding="utf-8"); return f, m
 def saat(t):   # saat yang disemak: mula, setiap label (dua kali), terbuka, tamat
-    m = masa(t); S = [.3, *[x for _, a, b, _, d in t.LABEL for x in (a+.9, b-.6)], m.DUR-.3]
+    m = masa(t); S = [.3, *[x for _, a, b, *_ in t.LABEL for x in (a+.9, b-.6)], m.DUR-.3]
     if t.ADEGAN == "kapal": S += [m.video(x) for x in (3, 5, 9.5, 11.4, 33.4, 36, 38)]
     else: M = t.MASA; S += [M["masuk"], (M["beku"]+M["buka"][0])/2, M["buka"][0]+.2, sum(M["buka"])/2, M["buka"][1]+.2, sum(M["cantum"])/2, M["cantum"][1]+.2, M["hidup"]+1.5]
     return sorted(set(round(min(max(x, 0), m.DUR-.05), 2) for x in S))

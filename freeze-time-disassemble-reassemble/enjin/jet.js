@@ -114,12 +114,15 @@ const SD={};for(const n of['kipas','booster','pemampat','turbin1','turbin2','bat
 const LU=[-14.6,9.4,-13.4,-5.95,3.35,1.35,48],KM=[[0,0,96,31,0,0,-7,42],[3.9,0,93,30,0,0,-7,42],[5.05,-13,34,-3,-4.6,1.5,0,42],[6.2,-13.6,4.6,-8.6,-5.75,2.6,1.0,40],[7.4,-13.9,4.7,-8.8,-5.75,3.2,1.1,40],[9.6,-14.9,8.4,-12.6,-5.75,3.45,1.6,46],[11.4,...LU],
 [13.0,-9.9,4.2,-6.6,-5.75,3.75,-1.1,42],[16.2,-9.6,4.0,-5.4,-5.75,3.75,-.75,42],[18.2,-8.9,4.1,.9,-5.75,3.72,2.6,40],[21.4,-8.6,4.05,2.7,-5.75,3.72,3.35,38],[23.2,-8.5,4.15,3.3,-5.75,3.55,4.72,38],[26.4,-8.3,4.05,3.9,-5.75,3.53,4.76,36],[27.8,-9.2,4.3,4.2,-5.75,3.75,6.05,40],[28.9,-9.6,4.4,4.0,-5.75,3.72,5.8,41],[30.3,-13.9,7.4,-9.6,-5.75,3.4,1.9,47],[31.5,...LU],[33.6,-14.7,8.2,-12.6,-5.75,3.2,1.2,44],[35.6,-13.6,5.0,-8.9,-5.75,2.5,.9,40],[36.8,-13.8,7.4,-8.2,-5.3,1.9,0,41],[39.2,-1.5,78,24,0,0,-9,42],[40.2,0,96,31,0,0,-7,42],[42,0,96,31,0,0,-7,42]];
 const km=kmr(KM);
+// kapal kekal di tempat dia. Enjin sahaja bergerak ke depan sayap sebelum terbuka, dan balik ke tiang dia selepas bercantum. Kamera ikut enjin
+const DPN=t=>-9.2*E(4.8,6.8,t)*(1-E(35.0,36.5,t));
 let opK=1;const jarak=t=>t<36.6?46*Math.pow(1-cl(t/2.2),3):-(Math.pow(Math.max(0,t-36.6),3.1)*.98);
 function pose(t){
- gelap=E(4.4,6.4,t)*(1-E(35.4,37.2,t));opK=t<20?1-E(5.0,6.7,t):E(35.0,36.4,t);const g=gelap;
- const nk=E(6.3,7.6,t)*(1-E(34.8,36.0,t));
+ gelap=E(4.4,6.4,t)*(1-E(35.4,37.2,t));const g=gelap;
+ const nk=E(6.3,7.6,t)*(1-E(33.8,35.3,t));
  O.kp.position.z=-11.2+jarak(t);O.kp.rotation.x=0;const ud=Math.max(0,t-39.2);O.kp.position.y=3.6+ud*ud*2.2;O.kp.rotation.x=E(38.9,40,t)*.16;
- O.en.position.set(EX,1.85+1.7*nk,jarak(t));O.en.visible=true;if(t>38.9){const v=P(0,-1.75,11.2).applyAxisAngle(P(1,0,0),O.kp.rotation.x);O.en.position.set(EX,O.kp.position.y+v.y,O.kp.position.z+v.z)}O.en.rotation.x=PI/2+O.kp.rotation.x;
+ O.en.position.set(EX,1.85+1.7*nk,jarak(t)+DPN(t));O.en.visible=true;if(t>38.9){const v=P(0,-1.75,11.2).applyAxisAngle(P(1,0,0),O.kp.rotation.x);O.en.position.set(EX,O.kp.position.y+v.y,O.kp.position.z+v.z)}O.en.rotation.x=PI/2+O.kp.rotation.x;
+ {const k=1-.82*g;O.kp.traverse(m=>{if(m.material&&m.material.isMeshStandardMaterial){const c=m.material;c.userData.w=c.userData.w||c.color.clone();c.color.copy(c.userData.w).multiplyScalar(k)}})}
  for(const n in OF){const q=O.en.Q[n],k=buka(n,t);q.position.y=OF[n]*k;q.position.z=-(JA[n]||0)*(JA[n]?IO(BUKA[n][0],BUKA[n][0]+1.25,t)*(1-IO(TUTUP[n][1]-1.2,TUTUP[n][1],t)):0);const lp=/^k(ap|es)|^teras/.test(n)?E(11.6,12.8,t)*(1-E(31.4,32.6,t)):0;q.op=n.startsWith('kes')||n=='mulut'?1:1-lp;}
  O.en.Q.mulut.op=1-E(11.5,12.6,t)*(1-E(29.8,30.8,t));O.en.Q.gelang.op=1-E(16.4,17.6,t)*(1-E(30.2,31.4,t))*.0;
  for(const n of['kesA','kesB'])O.en.Q[n].op=1-E(17.0,18.2,t)*(1-E(31.3,32.2,t));
@@ -133,13 +136,13 @@ function pose(t){
  O.lg.material.uniforms.g.value=g;S.fog.color.set(0x3a4256).lerp(col(W.gelap),g);S.fog.density=L(.0016,.020,g);O.lampu.forEach(m=>m.material.opacity=L(.95,.35,g));
 }
 function kamera(t,i,n){for(const q of['kipas','booster','pemampat','turbin1','turbin2','batang'])O.en.Q[q].r.rotation.y=SD[q](t)*(q=='kipas'||q=='booster'||q=='turbin2'||q=='batang'?1:1.37);O.kipasN.rotation.y=SD.kipas(t);
- if(t<2.4||t>36.5){O.kp.position.z=-11.2+jarak(t);if(t<38.9)O.en.position.z=jarak(t)}
- const k=km(t),j=(i*7)%n,jr=k[1]>12?0:.016,r=Math.sqrt((j+.5)/n)*jr,a=j*2.39996,V=P(k[3],k[4],k[5]);C.fov=k[6];C.position.set(k[0],k[1],k[2]);C.lookAt(V);C.updateMatrixWorld();const u=P().setFromMatrixColumn(C.matrixWorld,0),w=P().setFromMatrixColumn(C.matrixWorld,1);C.position.addScaledVector(u,cos(a)*r).addScaledVector(w,sin(a)*r);C.lookAt(V);C.setViewOffset(PW,PH,((i*.7549)%1)-.5,((i*.5698)%1)-.5,PW,PH);
+ if(t<2.4||t>36.5){O.kp.position.z=-11.2+jarak(t);if(t<38.9)O.en.position.z=jarak(t)+DPN(t)}
+ const k=km(t),dz=DPN(t);k[2]+=dz;k[5]+=dz;const j=(i*7)%n,jr=k[1]>12?0:L(.016,.055,E(12.0,12.9,t)*(1-E(29.4,30.6,t))),r=Math.sqrt((j+.5)/n)*jr,a=j*2.39996,V=P(k[3],k[4],k[5]);C.fov=k[6];C.position.set(k[0],k[1],k[2]);C.lookAt(V);C.updateMatrixWorld();const u=P().setFromMatrixColumn(C.matrixWorld,0),w=P().setFromMatrixColumn(C.matrixWorld,1);C.position.addScaledVector(u,cos(a)*r).addScaledVector(w,sin(a)*r);C.lookAt(V);C.setViewOffset(PW,PH,((i*.7549)%1)-.5,((i*.5698)%1)-.5,PW,PH);
  // pudar licin: sampel di sempadan dirender dua kali (ada dan tiada) ikut berat, supaya pudar yang perlahan tak bertangga
  const h=((i*7+3)%n)/n;BELAH=[];const nampak=(o,op)=>{o.visible=h<op;if(op>h&&op<h+1/n)BELAH.push([o,(op-h)*n])};nampak(O.kp,opK);for(const q in OF)nampak(O.en.Q[q],O.en.Q[q].op);
  for(const l in O.en.garis)for(const m of O.en.garis[l]){const rr=Math.sqrt((j+.5)/n)*1.5;m.material.uniforms.o.value.set(cos(a)*rr*2/VW,sin(a)*rr*2/VH)}
- const dekat=k[1]<14,pus=dekat?P(EX,2.4,2):P(0,0,O.kp.position.z+12);bayang(sun,dekat?9:32,160);bayang(dom,dekat?9:32,160);
+ const dekat=k[1]<14,pus=dekat?P(EX,2.4,2+dz):P(0,0,O.kp.position.z+12);bayang(sun,dekat?9:32,160);bayang(dom,dekat?9:32,160);
  const q=i*2.39996,rs=Math.sqrt((i+.5)/n)*L(.035,.11,gelap),x=P(1,0,0).cross(SN).normalize(),y=SN.clone().cross(x);sun.target.position.copy(pus);sun.position.copy(SN).addScaledVector(x,cos(q)*rs).addScaledVector(y,sin(q)*rs).multiplyScalar(70).add(pus);const f=(i*.618034)%1,wy=.10+.90*((i+.5)/n),s=Math.sqrt(1-wy*wy);dom.target.position.copy(pus);dom.position.set(cos(f*6.283)*s*70,wy*70,sin(f*6.283)*s*70).add(pus)}
-const TITIK=p=>P(EX+p[0],O.en.position.y+p[1],p[2]);
+const TITIK=p=>P(EX+p[0],O.en.position.y+p[1],O.en.position.z+p[2]);
 const METER=t=>[E(4.3,4.7,t)*(1-E(5.35,5.65,t))+E(35.3,35.8,t)*(1-E(41.3,41.7,t)),Math.round(T_.METER.kuasa*Math.pow(LN(36.6,39.4,t),.8)),t>30];
 mula(()=>{binaTanah();O.en=binaEnjin(env);O.en.traverse(m=>{if(m.isMesh&&!m.material.isShaderMaterial){m.castShadow=m.receiveShadow=true}});S.add(O.en);O.kp=binaKapal();S.add(O.kp);O.ud=binaUdara();S.add(O.ud);});
