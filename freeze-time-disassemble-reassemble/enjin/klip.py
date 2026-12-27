@@ -20,10 +20,10 @@ def aliran(a, b, k=.25):
 def antara(a, b, u, fa, fb):   # gambar di tengah dua gambar
     h, w = a.shape[:2]; y, x = np.mgrid[0:h, 0:w].astype(np.float32); W = lambda m, f, s: cv2.remap(m, x-f[..., 0]*s, y-f[..., 1]*s, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     return cv2.addWeighted(W(a, fa, u), 1-u, W(b, fb, 1-u), u, 0)
-def padam(F, kotak):   # kotak = (kiri, atas, kanan, bawah) dalam gambar beku; ikut benda tu ke belakang
-    T = F[-1]; x0, y0, x1, y1 = kotak; q = np.float32([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]).reshape(-1, 1, 2)
+def padam(F, kotak, muka=None):   # kotak = (kiri, atas, kanan, bawah), atau senarai titik [(x, y), ...] untuk tulisan senget; ikut benda tu ke belakang
+    T = F[-1]; q = np.float32(kotak if hasattr(kotak[0], '__len__') else [[kotak[0], kotak[1]], [kotak[2], kotak[1]], [kotak[2], kotak[3]], [kotak[0], kotak[3]]]).reshape(-1, 1, 2); x0, y0 = q.min(0)[0]; x1, y1 = q.max(0)[0]
     cx, cy, r = (x0+x1)/2, (y0+y1)/2, max(x1-x0, y1-y0)*2; M = np.eye(3)
-    kel = np.zeros(T.shape[:2], np.uint8); cv2.circle(kel, (int(cx), int(cy)), int(r), 255, -1); g1 = cv2.cvtColor(T, cv2.COLOR_BGR2GRAY)
+    kel = np.zeros(T.shape[:2], np.uint8); cv2.circle(kel, (int(cx), int(cy)), int(r), 255, -1) if muka is None else cv2.fillConvexPoly(kel, np.int32(muka), 255); g1 = cv2.cvtColor(T, cv2.COLOR_BGR2GRAY)
     for i in range(len(F)-1, -1, -1):
         g = cv2.cvtColor(F[i], cv2.COLOR_BGR2GRAY)
         if i < len(F)-1:
@@ -31,19 +31,26 @@ def padam(F, kotak):   # kotak = (kiri, atas, kanan, bawah) dalam gambar beku; i
             if p is None: break
             n, s, _ = cv2.calcOpticalFlowPyrLK(g1, g, p, None, winSize=(61, 61), maxLevel=5); s = s.ravel() == 1
             if s.sum() < 8: break
-            A, _ = cv2.estimateAffinePartial2D(p[s], n[s], ransacReprojThreshold=4)
+            if muka is None: A, _ = cv2.estimateAffinePartial2D(p[s], n[s], ransacReprojThreshold=4); A = None if A is None else np.vstack([A, [0, 0, 1]])
+            else: A, _ = cv2.findHomography(p[s], n[s], cv2.RANSAC, 2)
             if A is None: break
-            M = np.vstack([A, [0, 0, 1]])@M; kel = cv2.warpAffine(kel, A, (g.shape[1], g.shape[0]))
-        z = cv2.perspectiveTransform(q, M).astype(np.int32); k = np.zeros(g.shape, np.uint8); cv2.fillConvexPoly(k, z, 255); a, b, w, h = cv2.boundingRect(z); a, b = max(0, a-40), max(0, b-40); pot = F[i][b:b+h+80, a:a+w+80]; kk = k[b:b+h+80, a:a+w+80]
-        abu = cv2.cvtColor(pot, cv2.COLOR_BGR2GRAY).astype(int); terang = (abu > np.median(abu[kk > 0])+7) & (pot[..., 2].astype(int)-pot[..., 0] < 22) & (kk > 0) if (kk > 0).any() else kk > 0
+            M = A@M; kel = cv2.warpPerspective(kel, A, (g.shape[1], g.shape[0]))
+        z = cv2.perspectiveTransform(q, M).astype(np.int32); k = np.zeros(g.shape, np.uint8); cv2.fillPoly(k, [z], 255); a, b, w, h = cv2.boundingRect(z); a, b = max(0, a-40), max(0, b-40); pot = F[i][b:b+h+80, a:a+w+80]; kk = k[b:b+h+80, a:a+w+80]
+        abu = cv2.cvtColor(pot, cv2.COLOR_BGR2GRAY).astype(int)
+        if (kk > 0).any() and np.median(abu[kk > 0]) > 110:   # tulisan gelap atas muka cerah: tampal guna warna sekeliling
+            tp = cv2.morphologyEx(pot, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))); gl = ((cv2.cvtColor(tp, cv2.COLOR_BGR2GRAY).astype(int)-abu > 3) & (kk > 0)).astype(np.float32)   # garisan nipis gelap sahaja, bayang lembut kekal
+            cr = ((cv2.dilate(gl, np.ones((5, 5))) == 0) & (abu > np.percentile(abu[kk > 0], 60)-14)).astype(np.float32); asas = (cv2.GaussianBlur(pot.astype(np.float32)*cr[..., None], (0, 0), 5)+tp*1e-3)/(cv2.GaussianBlur(cr, (0, 0), 5)[..., None]+1e-3); gl = cv2.GaussianBlur(cv2.dilate(gl, np.ones((5, 5)))*(cv2.dilate(kk, np.ones((3, 3), np.uint8)) > 0), (0, 0), 1.2)[..., None]
+            F[i][b:b+h+80, a:a+w+80] = (pot*(1-gl)+asas*gl).clip(0, 255).round().astype(np.uint8); g1 = g; continue
+        terang = (abu > np.median(abu[kk > 0])+7) & (pot[..., 2].astype(int)-pot[..., 0] < 22) & (kk > 0) if (kk > 0).any() else kk > 0
         kk = cv2.GaussianBlur(cv2.dilate(terang.astype(np.float32), np.ones((7, 7))), (0, 0), 1.5)[..., None]; asas = cv2.GaussianBlur(pot, (0, 0), 25) if not terang.any() else np.median(pot[~terang & (k[b:b+h+80, a:a+w+80] > 0)], 0); F[i][b:b+h+80, a:a+w+80] = (pot*(1-kk)+asas*kk).round().astype(np.uint8); g1 = g
     return i
 def siap(t):
-    K = t.KLIP; f = (SINI/K["fail"]).resolve(); cap = hashlib.md5(json.dumps([str(f), f.stat().st_mtime if f.exists() else 0, K], default=str).encode()).hexdigest()[:8]; d = SINI/"_kerja"/f"klip-{cap}"; ket = d/"ket.json"
+    K = t.KLIP; f = (SINI/K["fail"]).resolve(); cap = hashlib.md5(json.dumps([str(f), f.stat().st_mtime if f.exists() else 0, pathlib.Path(__file__).stat().st_mtime, K], default=str).encode()).hexdigest()[:8]; d = SINI/"_kerja"/f"klip-{cap}"; ket = d/"ket.json"
     if ket.exists(): return json.loads(ket.read_text())
     if not f.exists(): raise SystemExit(f"Klip tiada: {f}. Lihat KLIP dalam tetapan.")
     d.mkdir(parents=True, exist_ok=True); F, r = baca(f, K["mula"], K["beku"]); H, W_ = F[0].shape[:2]
-    for q in K.get("padam", []): padam(F, q)
+    c = np.float32([K["atas"], K["kanan"], K["bawah"], K["kiri"]]); m = c.mean(0); u, v = c[1]-m, c[0]-m; muka = [m+u*np.cos(a)*.98+v*np.sin(a)*.98 for a in np.linspace(0, 6.2, 40)]   # muka benda: titik jejak diambil dari sini sahaja
+    for q in K.get("padam", []): padam(F, q, muka)
     # masa: kelajuan biasa, kemudian makin perlahan selama 'perlahan' saat sampai beku
     n = len(F)-1; p = K.get("perlahan", .8); awal = max(0, n/r-p/2.); T = awal+p; N = round(T*FPS); idx = []
     for i in range(N+1):

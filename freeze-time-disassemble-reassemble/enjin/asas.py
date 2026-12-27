@@ -55,7 +55,7 @@ def halaman(t):
             return d
         T.update(BAHAGIAN=[alamat(b) for b in t.BAHAGIAN], MASA=t.MASA, SAIZ=getattr(t, "SAIZ", 2.0), MESIN=getattr(t, "MESIN", {}), CAT=400)
         js = '<script src="../umum.js"></script>' + ('<script src="../bentuk_saya.js"></script>' if (SINI / "bentuk_saya.js").exists() else "")
-        if t.ADEGAN == "klip": import klip; q = klip.siap(t); T["KLIP_"] = {**{k: v for k, v in t.KLIP.items() if k in ("dekat", "luas", "kabur", "gelap", "dedah", "rona", "tiang", "regang", "tajuk", "tajuk2")}, **q}; js += '<script src="../klip.js"></script>'
+        if t.ADEGAN == "klip": import klip; q = klip.siap(t); T["KLIP_"] = {**{k: v for k, v in t.KLIP.items() if k in ("dekat", "luas", "kabur", "gelap", "dedah", "rona", "kabur_gerak", "bayang", "tiang", "regang", "tajuk", "tajuk2")}, **q}; js += '<script src="../klip.js"></script>'
     h = (SINI / "halaman.html").read_text(encoding="utf-8").replace("/*TETAPAN*/", json.dumps(T, ensure_ascii=False).replace("</", "<\\/")).replace("/*ADEGAN*/", js).replace("/*UNIT*/", t.METER["unit"])
     KERJA.mkdir(exist_ok=True); f = KERJA / f"{t.NAMA}.html"; f.write_text(h, encoding="utf-8"); return f, m
 def saat(t):   # saat yang disemak: mula, setiap label (dua kali), terbuka, tamat

@@ -28,7 +28,10 @@ Folder ni ada satu animation: **Freeze Time + Disassemble + Reassemble**. Satu b
    - Badan besar yang pegang benda tu (kapal, kereta, tangan) kekal di tempat dia. Bahagian yang dibuka sahaja bergerak ke depan, kemudian balik.
    - Bentuk yang tak ada dalam senarai: tulis `BENTUK.nama = d => geometri three.js` dalam `bentuk_saya.js`.
    - Ada klip orang guna benda tu: salin `tetapan_jam_tangan.py` juga dan isi `KLIP`. Pilih saat beku masa benda tu paling jelas dan tak terlindung. Keluarkan gambar saat tu, zum, dan ukur empat titik pada benda dalam piksel. Lepas `semak`, banding gambar sejurus sebelum dan selepas `beku`: saiz, kedudukan, bentuk dan warna benda 3D mesti sama dengan yang sebenar. Bahagian yang kekal pada orang tu tulis `diam=True`.
-   - Jenama orang lain dalam klip: tanda kotak dia dalam `padam`.
+   - Jenama orang lain dalam klip: tanda kotak dia dalam `padam`. Tulisan senget: senarai titik `[(x, y), ...]`, jangan kena jarum atau garisan.
+   - Pastikan benda dalam klip memang jenis yang diterangkan. Contoh: jam automatik mesti ada tulisan Automatic, bukan jam bateri.
+   - Badan luar biar yang sebenar dalam klip (`bayang=0`). 3D cuma bahagian yang terbuka dan dinding dalam. Lagi nampak sebenar.
+   - Masa kamera bergerak, latar ialah gambar beku yang tajam (`kabur=0`, `kabur_gerak` kecil), supaya tak kabur.
 7. Suara: jalankan `python enjin/buat.py ayat produk-saya/suara.mp3`. `LABEL` dan masa setiap babak ikut ayat tu, dan nombor naik masa ia disebut. Guna `POTONG` untuk letak setiap ayat pada babak dia. Belum ada suara: `SUARA = None`.
 8. Bunyi: satu bunyi untuk setiap kejadian. Kalau pengguna belum ada, tulis prompt Inggeris untuk ElevenLabs Sound Effects ikut benda dia:
    `[benda] [apa yang dia buat], [laju atau berapa kali], [dekat atau jauh], realistic recording, no music, no voices`
