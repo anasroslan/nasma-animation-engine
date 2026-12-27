@@ -12,6 +12,12 @@ Folder ni ada satu animation: **Blueprint Draw + X-Ray Callout**. Garisan meluki
 ## Cara kerja
 1. Semak Python 3, ffmpeg dan Google Chrome ada. Jalankan `pip install -r requirements.txt`. Kalau ada yang kurang, beritahu pengguna dan minta izin sebelum pasang.
 2. Baca `PRODUK.md` dan tengok isi `produk-saya`. Kalau bahan pengguna ada di folder luar, salin masuk ke `produk-saya` dulu. Tanya benda penting yang kosong. Jangan reka harga, kelebihan, testimoni, ukuran atau fakta.
+   **Scan bahan dulu.** Prompt pengguna pendek, dan nama fail dia mungkin tak sama dengan senarai dalam `PRODUK.md`. Buka setiap gambar, klip, suara dan teks, kemudian kenal pasti sendiri:
+   - Produk, jenama dan warna jenama: dari foto, label, logo dan storyboard.
+   - Kegunaan setiap fail, dan babak mana dia masuk. Kenal pasti setiap barang dalam foto barang. Ukuran produk dan barang: baca dari storyboard atau tanya.
+   - Perkataan besar, nombor dan ayat: dari storyboard dan suara.
+   - Gambar yang patut lutsinar tapi masih ada latar: potong sendiri.
+   Tunjuk senarai padanan tu bersama gambar semak. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
 3. Kalau storyboard dah ada, ikut storyboard tu. Fail bernombor ikut nombor babak. Kalau storyboard belum ada, cadangkan dulu: apa yang berlaku setiap babak dan ayat yang disebut. Tunggu pengguna setuju.
 4. Salin `enjin/tetapan.py` jadi `enjin/tetapan_saya.py`. Ubah salinan tu sahaja. Laluan bahan pengguna: `../produk-saya/1.mp4`.
 5. Kalau ada suara, jalankan `python enjin/buat.py ayat produk-saya/suara.wav`. Babak, kad, label dan kapsyen mesti ikut masa ayat tu. Kalau belum ada suara, guna `SUARA = None`.

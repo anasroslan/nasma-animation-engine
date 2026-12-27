@@ -1,7 +1,7 @@
 # Borang
 
 Isi borang ni, letak bahan dalam folder `produk-saya`, kemudian suruh Claude buat video.
-Kalau ada yang tak pasti, biar kosong. Claude akan tanya.
+Tak sempat isi? Letak bahan sahaja. Claude scan bahan anda dan tanya apa yang tak jelas. Nama fail bebas.
 
 ## Benda anda
 - Benda apa, model apa:

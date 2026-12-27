@@ -19,12 +19,14 @@ Engine animation untuk buat video produk anda dengan Claude Code. Setiap folder 
 
 ## Cara ambil satu animation
 
-Buka Claude Code dalam folder kosong, kemudian paste:
+Letak bahan anda dalam satu folder, buka folder tu di Claude Code, kemudian paste:
 
 ```
 Ambil folder drop-reveal-text-behind sahaja dari
 https://github.com/anasroslan/nasma-animation-engine
-Lepas tu baca CLAUDE.md dalam folder tu.
+Baca CLAUDE.md dalam folder tu, dan buat animation tu untuk produk aku.
+Bahan aku ada dalam folder ni. Scan sendiri, dan tanya aku kalau tak pasti.
+Tunjuk preview dulu.
 ```
 
 Tukar `drop-reveal-text-behind` dengan nama folder animation yang anda nak.

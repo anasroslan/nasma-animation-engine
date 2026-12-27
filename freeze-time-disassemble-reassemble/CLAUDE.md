@@ -14,7 +14,16 @@ Folder ni ada satu animation: **Freeze Time + Disassemble + Reassemble**. Satu b
 
 ## Cara kerja
 1. Semak Python 3, ffmpeg dan Google Chrome ada. Jalankan `pip install -r requirements.txt`. Kalau ada yang kurang, beritahu pengguna dan minta izin sebelum pasang.
-2. Baca `PRODUK.md` dan tengok isi `produk-saya`. Tanya benda penting yang kosong.
+2. Baca `PRODUK.md` dan tengok isi `produk-saya`. Kalau bahan pengguna ada di folder luar, salin masuk ke `produk-saya` dulu. Tanya benda penting yang kosong.
+   **Scan bahan dulu.** Prompt pengguna pendek, dan nama fail dia mungkin tak sama dengan senarai dalam `PRODUK.md`. Buka setiap gambar, klip, suara dan teks, kemudian kenal pasti sendiri:
+   - Produk, jenama dan warna jenama: dari foto, label, logo dan storyboard.
+   - Kegunaan setiap fail, dan babak mana dia masuk. Gambar bahagian dalam dan manual jadi rujukan bentuk.
+   - Perkataan besar, nombor dan ayat: dari storyboard dan suara.
+   - Gambar yang patut lutsinar tapi masih ada latar: potong sendiri.
+   - Ada klip orang guna benda dia: keluarkan beberapa gambar dari klip tu. Kenal pasti benda apa, jenis dan modelnya dari tulisan pada benda tu, kemudian guna cara klip (`tetapan_jam_tangan.py`). Pilih saat beku sendiri.
+   - Model tak pasti: beritahu apa yang nampak dan tanya. Kalau pengguna pun tak tahu, cadangkan satu model yang sama jenis dan ada dokumen rasmi, dan beritahu nombor tu dari model mana.
+   - Tiada storyboard: cadangkan bahagian, fungsi dan nombor sendiri (langkah 3 hingga 5).
+   Tunjuk senarai padanan tu bersama gambar semak. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
 3. Senaraikan bahagian dari atas ke bawah: nama, bentuk, ukuran, warna. Ikut gambar sebenar pengguna. Tanya kalau tak pasti.
 4. Cari nombor teknikal dari sumber rasmi (pengeluar, manual, badan pensijilan). Tunjuk nombor dan sumber kepada pengguna. Sumber bercanggah: guna angka paling selamat. Jangan reka nombor.
 5. Cadangkan storyboard: bahagian mana diterangkan, ikut turutan apa, nombor apa, dan ayat narrator. Tunggu pengguna setuju.

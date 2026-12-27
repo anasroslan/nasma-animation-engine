@@ -12,6 +12,12 @@ Folder ni ada satu animation: **Evidence Board + Red String + CCTV**. Gambar, ke
 ## Cara kerja
 1. Semak Python 3, ffmpeg dan Google Chrome ada. Jalankan `pip install -r requirements.txt`. Kalau ada yang kurang, beritahu pengguna dan minta izin sebelum pasang.
 2. Baca `PRODUK.md` dan tengok isi `produk-saya`. Kalau bahan pengguna ada di folder luar, salin masuk ke `produk-saya` dulu. Tanya benda penting yang kosong. Jangan reka harga, kelebihan, testimoni, stok atau fakta.
+   **Scan bahan dulu.** Prompt pengguna pendek, dan nama fail dia mungkin tak sama dengan senarai dalam `PRODUK.md`. Buka setiap gambar, klip, suara dan teks, kemudian kenal pasti sendiri:
+   - Produk, jenama dan warna jenama: dari foto, label, logo dan storyboard.
+   - Kegunaan setiap fail, dan babak mana dia masuk. Cari pasangan sebelum dan selepas, bukti, tempat kosong, tangan dan sebiji produk. Alasan saksi ada dalam storyboard.
+   - Perkataan besar, nombor dan ayat: dari storyboard dan suara.
+   - Gambar yang patut lutsinar tapi masih ada latar: potong sendiri.
+   Tunjuk senarai padanan tu bersama gambar semak. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
 3. Kalau storyboard dah ada, ikut storyboard tu. Kalau belum ada, cadangkan dulu: apa yang berlaku setiap babak dan ayat yang disebut. Tunggu pengguna setuju.
 4. Salin `enjin/tetapan.py` jadi `enjin/tetapan_saya.py`. Ubah salinan tu sahaja. Laluan bahan pengguna: `../produk-saya/produk.png`.
    Gambar yang masih ada latar kosong: `python enjin/buat.py potong produk-saya/produk.jpg`, kemudian tengok tepi potongan tu dalam saiz penuh.
