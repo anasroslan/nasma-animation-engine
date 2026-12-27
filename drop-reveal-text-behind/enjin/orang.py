@@ -56,7 +56,7 @@ def scan(t, frame, saat=None):
     try:
         for i, b in enumerate(t.BABAK):
             if not b.get("perkataan"): continue
-            uri, n = frame[b["klip"]]; d0 = pathlib.Path(urllib.request.url2pathname(urllib.parse.urlparse(uri).path)); dy = b.get("anjak", 0); adj = dy == "auto"; dy = 0 if adj else dy; teks, sz, garis = b["perkataan"][:3]
+            uri, n = frame[i]; d0 = pathlib.Path(urllib.request.url2pathname(urllib.parse.urlparse(uri).path)); dy = b.get("anjak", 0); adj = dy == "auto"; dy = 0 if adj else dy; teks, sz, garis = b["perkataan"][:3]
             akhir = t.BABAK[i+1]["mula"] + 1.2 if i+1 < len(t.BABAK) else t.PANJANG; N = min(n, int((akhir - b["mula"])*30) + 2)
             kunci = hashlib.md5(json.dumps([uri, N, dy, adj, teks, sz, garis, b.get("depan"), 10]).encode()).hexdigest()[:10]; d = d0.parent.parent / "orang" / f"{i+1}-{kunci}"
             baca = lambda k: cv2.imread(str(d0 / f"{k:04d}.jpg"))

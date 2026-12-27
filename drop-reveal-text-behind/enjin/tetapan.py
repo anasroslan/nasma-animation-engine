@@ -28,7 +28,8 @@ AJAKAN = "Nak cuba?"
 BUTANG = "Klik link di bawah"
 
 # BABAK, ikut turutan
-#   klip       video menegak. Kalau lebih pendek daripada babak, gambar terakhir ditahan
+#   klip       video menegak. Kalau lebih pendek daripada babak, engine perlahankan sendiri
+#   potong     (dari, ke) dalam saat, kalau nak guna sebahagian klip sahaja. Contoh: potong=(0.2, 0.9)
 #   mula       saat babak ni dibuka. Babak pertama mesti 0
 #   buka       (x, y, cara) tempat benda pecah dalam bingkai 540 x 960
 #              cara: "jatuh" = benda jatuh dulu, "terus" = terbuka tanpa benda jatuh, "air" = titisan air

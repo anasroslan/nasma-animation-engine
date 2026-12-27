@@ -57,7 +57,7 @@ def halaman(t, frame, orang):
     """t = modul tetapan, frame = {klip: (folder gambar, bilangan)}, orang = hasil scan dari orang.py"""
     B = t.BABAK; sc = []; wd = []; dr = []; badan = ""; tp = None; kp_gaya = []; LAPOR.clear()
     for i, b in enumerate(B):
-        id = f"s{i+1}"; f, n = frame[b["klip"]]; akhir = i + 1 == len(B)
+        id = f"s{i+1}"; f, n = frame[i]; akhir = i + 1 == len(B)
         tamat = 999 if akhir else B[i+1]["mula"] + (1.15 if B[i+1]["buka"][2] == "terus" else .95)
         sc.append(dict(id=id, a=b["mula"], b=t.PANJANG if akhir else tamat, z=b.get("zum", (1, 1)), dy=(dy := orang[i]["dy"] if i in orang else 0 if b.get("anjak") == "auto" else b.get("anjak", 0)), f=f, n=n))
         if akhir: sc[-1]["b"] = t.PANJANG + 1

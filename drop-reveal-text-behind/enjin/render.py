@@ -1,20 +1,28 @@
 # Jadikan animation sebagai gambar dan video. Jangan ubah.
 import subprocess, pathlib, hashlib, shutil
-import animation, orang
+from concurrent.futures import ThreadPoolExecutor
+import animation, orang, perlahan
 SINI = pathlib.Path(__file__).parent; HASIL = SINI.parent / "hasil"; KERJA = SINI / "_kerja"; FPS = 30
 
 def pecah(t):
-    """Pecahkan setiap klip jadi gambar 1080 x 1920, sekali sahaja."""
-    o = {}
-    for b in t.BABAK:
-        k = b["klip"]; p = (SINI / k).resolve()
+    """Jadikan klip setiap babak gambar 1080 x 1920. Klip yang pendek diperlahankan ikut panjang babak. Sekali sahaja."""
+    o = {}; kerja = {}
+    for i, b in enumerate(t.BABAK):
+        p = (SINI / b["klip"]).resolve()
         if not p.exists(): raise SystemExit(f"Klip tak jumpa: {p}")
-        d = KERJA / "klip" / (p.stem + "-" + hashlib.md5(f"{p}{p.stat().st_size}{p.stat().st_mtime}".encode()).hexdigest()[:8])
-        if not (d / "siap").exists():
-            shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
-            subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-vf", f"fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920", "-q:v", "2", str(d / "%04d.jpg")], check=True); (d / "siap").touch()
-        o[k] = (d.as_uri(), len(list(d.glob("*.jpg"))))
-    return o
+        ada = perlahan.panjang(p)[0]; a, z = b.get("potong") or (0, ada); z = min(z, ada); perlu = (t.BABAK[i+1]["mula"] + 1.2 if i+1 < len(t.BABAK) else t.PANJANG) - b["mula"]
+        if a >= z: raise SystemExit(f"Babak {i+1}: potong {a} hingga {z} tak betul. Klip ni {ada:.1f} saat.")
+        lambat = perlu - (z - a) > .5; d = KERJA / "klip" / (p.stem + "-" + hashlib.md5(f"{p}{p.stat().st_size}{p.stat().st_mtime}{a}{z}{perlu if lambat else 0:.2f}".encode()).hexdigest()[:8])
+        o[i] = d
+        if not (d / "siap").exists() and d not in kerja: kerja[d] = (i, p, a, z, perlu, lambat)
+    def buat(d, i, p, a, z, perlu, lambat):
+        shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
+        if lambat:
+            perlahan.regang(p, d, a, z, perlu, FPS); x = perlu/(z - a); print(f"babak {i+1}: klip {z - a:.1f} saat diperlahankan jadi {perlu:.1f} saat" + (". Perlahan sangat, semak gerakan dia" if x > 2.5 else ""), flush=True)
+        else: subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-ss", f"{a:.3f}", "-t", f"{z - a:.3f}", "-vf", f"fps={FPS},{perlahan.SKALA}", "-q:v", "2", str(d / "%04d.jpg")], check=True)
+        (d / "siap").touch()
+    with ThreadPoolExecutor(3) as e: list(e.map(lambda x: buat(x[0], *x[1]), kerja.items()))
+    return {i: (d.as_uri(), len(list(d.glob("*.jpg")))) for i, d in o.items()}
 
 def sedia(t, saat=None): f = pecah(t); return f, orang.scan(t, f, saat)
 

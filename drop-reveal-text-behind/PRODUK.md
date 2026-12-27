@@ -24,9 +24,9 @@ Kalau ada yang tak pasti, biar kosong. Claude akan tanya.
 - Ayat ajakan: Klik link di bawah
 
 ## Bahan dalam `produk-saya`
-- Video setiap babak, menegak 9:16, 3 saat ke atas. Namakan ikut turutan: `1.mp4`, `2.mp4`, `3.mp4`
-  Mesti ada dinding kosong yang cerah di atas kepala, supaya perkataan besar nampak
-- Video produk: `produk.mp4`
-- Video produk untuk penutup, ruang atas kosong untuk logo: `penutup.mp4`
+- Video setiap babak, menegak 9:16, 3 saat ke atas. Namakan ikut nombor babak: `1.mp4`, `2.mp4`, `3.mp4`
+  Tinggalkan ruang kosong di atas kepala atau produk, supaya perkataan besar nampak
+- Babak akhir ialah produk, ruang atas kosong untuk logo
+- Storyboard: `storyboard.txt`, atau paste di atas
 - Suara: `suara.wav` atau `suara.mp3`
 - Logo: `logo.png`, latar lutsinar
