@@ -16,6 +16,7 @@ Engine animation untuk buat video produk anda dengan Claude Code. Setiap folder 
 | [![Exploded View + Sound Wave](exploded-view-sound-wave/gambar.jpg)<br>**Exploded View + Sound Wave**](exploded-view-sound-wave) | Earbud, speaker, power bank, jam, tilam, kasut, penapis air, kipas, topi keledar |
 | [![Evidence Board + Red String + CCTV](evidence-board-red-string-cctv/gambar.jpg)<br>**Evidence Board + Red String + CCTV**](evidence-board-red-string-cctv) | Makanan yang laju habis, snek, barang yang selalu hilang, perangkap tikus, CCTV, kunci, servis cuci |
 | [![Freeze Time + Disassemble + Reassemble](freeze-time-disassemble-reassemble/gambar.jpg)<br>**Freeze Time + Disassemble + Reassemble**](freeze-time-disassemble-reassemble) | Kereta, motor, jam, telefon, kamera, mesin kopi, penapis air, aircond, perabot pasang sendiri |
+| [![Split Screen + Wipe Slider + Fabric Text](split-screen-wipe-slider-fabric-text/gambar.jpg)<br>**Split Screen + Wipe Slider + Fabric Text**](split-screen-wipe-slider-fabric-text) | Tudung, baju, cadar, sabun baju, cat, pencuci, servis cuci, ubah suai rumah |
 
 ## Cara ambil satu animation
 
