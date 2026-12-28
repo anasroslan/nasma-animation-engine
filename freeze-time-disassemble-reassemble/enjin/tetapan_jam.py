@@ -57,6 +57,10 @@ LABEL = [
 ]
 
 SUARA, POTONG = None, None
+# KEMASAN KAMERA (pilihan, supaya nampak macam dirakam). 0 = tiada, 1 = biasa. Tulisan nama dan nombor tak terusik
+#   gred = color grade (bayang sejuk, cahaya hangat) | aberration = warna pecah nipis di tepi gambar | butir = butiran filem
+KEMASAN = dict(gred=0, aberration=0, butir=0)
+
 # BUNYI: masuk, dengung (masa berhenti), buka, cantum, pergi = satu fail setiap kejadian, atau None
 #   kerja = bunyi benda tu bergerak: [fail, dB, [(saat, kuat 0 hingga 1), ...]]. tambah = [fail, saat, dB]
 #   detik = bunyi jam. Engine letak satu detik setiap kali sauh berhentak, ikut MASA jalan

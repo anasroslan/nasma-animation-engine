@@ -25,6 +25,7 @@ Folder ni ada satu animation: **Evidence Board + Red String + CCTV**. Gambar, ke
 6. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dalam saiz penuh dan betulkan sendiri dulu:
    - Jawapan tak terdedah sebelum babak kamera.
    - Baki dalam CCTV sama dengan foto kedua dan ayat dalam fail.
+   - Cop dan nota duduk dalam ruang kosong, tak menutup bukti atau tulisan.
    - Tangan pegang produk, bukan lalu sahaja.
    - Bentuk, warna dan label produk sama dengan foto sebenar pengguna.
    - Tulisan mesti kontra dengan background. Engine laraskan sendiri dan beritahu kalau ada warna yang ditukar. Tengok gambar juga.

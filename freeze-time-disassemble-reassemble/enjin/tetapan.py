@@ -36,5 +36,9 @@ LABEL = [
 SUARA = "bahan/narrator.mp3"
 POTONG = [(0.0, 2.55, .4), (2.55, 7.05, 2.95), (7.05, 13.25, 7.35), (13.25, 26.5, 17.91), (26.5, 39.1, 31.76), (39.1, 46.8, 44.84), (46.8, 51.9, 52.92), (51.9, 60.28, 58.26), (60.28, 64.66, 71.26)]
 
+# KEMASAN KAMERA (pilihan, supaya nampak macam dirakam). 0 = tiada, 1 = biasa. Tulisan nama dan nombor tak terusik
+#   gred = color grade (bayang sejuk, cahaya hangat) | aberration = warna pecah nipis di tepi gambar | butir = butiran filem
+KEMASAN = dict(gred=0, aberration=0, butir=0)
+
 # BUNYI setiap kejadian. Engine letak pada saat yang betul. None = tiada bunyi tu
 BUNYI = {n: f"bahan/{n}.mp3" for n in ["landasan", "penutup", "buka", "cantum", "kipas", "pemampat", "api", "turbin", "berlepas"]}

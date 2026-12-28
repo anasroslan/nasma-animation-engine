@@ -25,6 +25,7 @@ Folder ni ada satu animation: **Squash & Stretch + Smoke Puff + Iris**. Watak da
 6. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dalam saiz penuh dan betulkan sendiri dulu:
    - Watak yang sama kekal rupa dan baju dia dalam semua babak.
    - Produk ialah foto sebenar pengguna. Jangan lukis produk.
+   - Mata watak tengok produk, bukan kamera, masa dia pegang atau makan.
    - Produk duduk di tangan watak, bukan terapung.
    - Bentuk, warna dan label produk sama dengan foto sebenar pengguna.
    - Tulisan mesti kontra dengan background. Engine laraskan sendiri dan beritahu kalau ada warna yang ditukar. Tengok gambar juga.

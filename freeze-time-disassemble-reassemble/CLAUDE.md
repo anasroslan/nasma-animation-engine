@@ -53,6 +53,9 @@ Folder ni ada satu animation: **Freeze Time + Disassemble + Reassemble**. Satu b
    - Tiada tulisan atau nombor contoh yang tertinggal.
 10. Tunjuk gambar semak kepada pengguna. Bila dia setuju, jalankan `python enjin/buat.py video tetapan_saya`. Render ambil masa beberapa minit, jadi jalankan di latar belakang.
 
+## Kemasan kamera (pilihan)
+Pengguna minta color grade, chromatic aberration atau nak lagi nampak real: isi `KEMASAN` dalam `tetapan_saya.py`, mula dengan 1 untuk ketiga-tiganya. Jalankan `semak` untuk saat yang sama sebelum dan selepas, dan tunjuk dua gambar tu. Kalau tepi gambar nampak berbayang warna, turunkan `aberration` ke 0.5. Buat paling akhir, lepas semua babak betul.
+
 ## Ingat
 - Atas skrin: nama bahagian, **fungsi dia** (`fungsi` dalam `LABEL`: apa dia buat dan apa jadi pada bahagian seterusnya), dan nombor. Nama sahaja tak cukup kalau tiada narrator. Beri 4.5 hingga 5 saat setiap bahagian supaya sempat dibaca. Jangan tulis apa yang orang dah nampak ("sekarang ia terbuka"). Narrator pun sama: fakta teknikal sahaja.
 - Tiga hingga enam bahagian yang diterangkan. Paling banyak dua nombor setiap satu.

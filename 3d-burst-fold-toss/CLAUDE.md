@@ -25,6 +25,7 @@ Folder ni ada satu animation: **3D Burst + Fold + Toss**. Produk meletup terbuka
 6. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dalam saiz penuh dan betulkan sendiri dulu:
    - Produk nampak pejal dari semua sudut. Tiada lubang atau celah di tepi masa ia berpusing.
    - `rongga` dalam `PRODUK` kena tepat atas lubang belahan kosong. Kalau produk tak kosong, buang.
+   - Babak produk terbuka: kamera cukup dekat sampai dalam dia nampak jelas.
    - Babak `isi` perlu `alas`. Produk yang tak dilipat guna `lipat=False`.
    - Bentuk, warna dan label produk sama dengan foto sebenar pengguna.
    - Tulisan mesti kontra dengan background. Engine laraskan sendiri dan beritahu kalau ada warna yang ditukar. Tengok gambar juga.

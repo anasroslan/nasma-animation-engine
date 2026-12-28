@@ -42,7 +42,7 @@ def halaman(t):
         if len(d) > 2: raise SystemExit(f"{n}: paling banyak dua nombor.")
         for x in d:
             if not a <= x[3] < b: raise SystemExit(f"{n}: nombor {x[0]} naik pada {x[3]}, di luar {a} hingga {b}.")
-    T = dict(TAJUK=t.TAJUK, NAMA_BENDA=getattr(t, "NAMA_BENDA", ""), METER=t.METER, WARNA=warna(t), LABEL=L, PANJANG=m.DUR, JAM=[round(m.video(i*.05), 4) for i in range(841)] if t.ADEGAN == "kapal" else [])
+    T = dict(TAJUK=t.TAJUK, NAMA_BENDA=getattr(t, "NAMA_BENDA", ""), METER=t.METER, WARNA=warna(t), LABEL=L, PANJANG=m.DUR, KEMASAN=getattr(t, "KEMASAN", {}), JAM=[round(m.video(i*.05), 4) for i in range(841)] if t.ADEGAN == "kapal" else [])
     if t.ADEGAN == "kapal": js = '<script src="../jet.js"></script>'
     else:
         def alamat(d):

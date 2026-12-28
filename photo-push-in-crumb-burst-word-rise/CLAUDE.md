@@ -23,6 +23,7 @@ Folder ni ada satu animation: **Photo Push-In + Crumb Burst + Word Rise**. Kamer
    Gambar yang masih ada latar kosong: `python enjin/buat.py potong produk-saya/produk.jpg`, kemudian tengok tepi potongan tu dalam saiz penuh.
 5. Kalau ada suara, jalankan `python enjin/buat.py ayat produk-saya/suara.wav`. `mula`, `tumpu` dan kapsyen mesti ikut masa ayat tu. Kalau belum ada suara, guna `SUARA = None`.
 6. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dalam saiz penuh dan betulkan sendiri dulu:
+   - Benda penting (tulisan atas resit, cip, isi produk) cukup besar untuk dibaca di phone.
    - Kamera berhenti tepat pada produk, bukan di tepi.
    - Dua foto dalam babak `buka` dan `habis` sejajar, tak melompat.
    - Serpihan hanya untuk produk yang memang ada serpihan.

@@ -25,6 +25,7 @@ Folder ni ada satu animation: **Exploded View + Sound Wave**. Produk terbuka lap
 6. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dalam saiz penuh dan betulkan sendiri dulu:
    - Susunan lapisan sama macam produk sebenar. Tanya pengguna kalau tak pasti.
    - Jangan reka bahagian, ukuran atau kuasa yang produk tu tiada.
+   - Bahagian yang diterangkan besar dalam skrin dan tak terlindung.
    - Produk nampak lengkap semula di penutup.
    - Bentuk, warna dan label produk sama dengan foto sebenar pengguna.
    - Tulisan mesti kontra dengan background. Engine laraskan sendiri dan beritahu kalau ada warna yang ditukar. Tengok gambar juga.

@@ -23,6 +23,7 @@ Folder ni ada satu animation: **Bento Grid Morph + Counter + Lid Reveal**. Kotak
    Gambar yang masih ada latar kosong: `python enjin/buat.py potong produk-saya/produk.jpg`, kemudian tengok tepi potongan tu dalam saiz penuh.
 5. Kalau ada suara, jalankan `python enjin/buat.py ayat produk-saya/suara.wav`. `mula`, `tumpu` dan kapsyen mesti ikut masa ayat tu. Kalau belum ada suara, guna `SUARA = None`.
 6. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dalam saiz penuh dan betulkan sendiri dulu:
+   - Masa penutup dibuka, kotak produk ialah kotak paling besar.
    - Grid 6 lebar x 11 tinggi, penuh dan tak bertindih.
    - Hari dan baki turun ikut urutan yang logik.
    - Tarikh dan stok ialah nombor sebenar pengguna. Jangan reka stok terhad.
