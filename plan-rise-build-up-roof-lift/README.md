@@ -26,9 +26,8 @@ Satu shot dari plan sampai rumah siap waktu senja.
 
 ```
 Baca CLAUDE.md dan PRODUK.md. Buat video ni untuk rumah aku.
-Bina rumah 3D dulu, dan tunjuk dari setiap sudut. Jangan buat video lagi.
+Bina rumah tu dalam 3D sampai sama dengan gambar aku.
+Siapkan terus sampai video penuh, dengan suara dan bunyi.
 ```
-
-Rumah dah sama? Tulis: `Dah sama. Tunjuk preview setiap babak.` Lepas tu: `Dah okey. Render video penuh.`
 
 Folder `enjin` tak perlu diusik. Claude yang guna. Buat masa ni untuk rumah setingkat, paling besar 16 x 16 meter.

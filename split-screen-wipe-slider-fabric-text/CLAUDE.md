@@ -19,8 +19,8 @@ Folder ni ada satu animation: **Split Screen + Wipe Slider + Fabric Text**. Skri
    - Mana satu sebelah kiri (yang bermasalah) dan mana satu sebelah kanan (produk pengguna).
    - Babak mana setiap fail masuk, dan bahagian klip yang elok.
    - Tulisan, nombor dan ayat: dari storyboard dan suara.
-   Tunjuk senarai padanan tu bersama gambar semak. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
-3. Kalau storyboard dah ada, ikut storyboard tu. Kalau belum ada, cadangkan dulu: apa yang berlaku setiap babak dan ayat yang disebut. Dua sebelah skrin mesti ada sebab: dua orang, dua hari, atau sebelum dan selepas. Tunggu pengguna setuju.
+   Tulis senarai padanan tu, kemudian terus buat. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
+3. Kalau storyboard dah ada, ikut storyboard tu. Kalau belum ada, tulis sendiri ikut susunan babak contoh dan fakta dalam bahan pengguna: apa yang berlaku setiap babak dan ayat yang disebut. Dua sebelah skrin mesti ada sebab: dua orang, dua hari, atau sebelum dan selepas.
 4. Salin `enjin/tetapan.py` jadi `enjin/tetapan_saya.py`. Ubah salinan tu sahaja. Laluan bahan pengguna: `../produk-saya/kiri.mp4`.
 5. Kalau ada suara, jalankan `python enjin/buat.py ayat produk-saya/suara.wav`. Babak dan kapsyen mesti ikut masa ayat tu. Kalau belum ada suara, guna `SUARA = None`.
 6. Pilih jenis setiap babak ikut cerita:
@@ -37,7 +37,7 @@ Folder ni ada satu animation: **Split Screen + Wipe Slider + Fabric Text**. Skri
    - Kain contoh yang dibina guna code tak tertinggal. Iklan mesti guna foto atau klip kain sebenar pengguna.
    - Tiada bahan contoh Melur yang tertinggal: jenama, logo, warna, kapsyen, suara.
    - Kedut dan beza dua sebelah mesti jujur, ikut produk sebenar. Jangan tambah `kedut` pada kain pesaing yang bernama.
-8. Tunjuk gambar semak kepada pengguna. Bila dia setuju, jalankan `python enjin/buat.py video tetapan_saya`.
+8. Semua dah betul: terus jalankan `python enjin/buat.py video tetapan_saya`. Jangan berhenti untuk minta kebenaran render. Tengok semula video siap (gambar setiap babak, bunyi, panjang), betulkan kalau ada yang tak kena, kemudian beri video tu kepada pengguna.
 
 ## Ingat
 - Bilangan babak bebas.

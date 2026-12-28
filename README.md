@@ -29,7 +29,7 @@ Ambil folder drop-reveal-text-behind sahaja dari
 https://github.com/anasroslan/nasma-animation-engine
 Baca CLAUDE.md dalam folder tu, dan buat animation tu untuk produk aku.
 Bahan aku ada dalam folder ni. Scan sendiri, dan tanya aku kalau tak pasti.
-Tunjuk preview dulu.
+Siapkan terus sampai video penuh, dengan suara dan bunyi.
 ```
 
 Tukar `drop-reveal-text-behind` dengan nama folder animation yang anda nak.

@@ -19,8 +19,8 @@ Folder ni ada satu animation: **3D Phone Scroll + Bubble Morph + Page Assemble**
    - Page yang nak discroll: link, fail `.html` atau screenshot panjang.
    - Soalan pelanggan, jawapan, nombor dan ayat: dari storyboard dan suara. Suara mana milik watak mana.
    - Gambar yang patut lutsinar tapi masih ada latar: potong sendiri.
-   Tunjuk senarai padanan tu bersama gambar semak. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
-3. Kalau storyboard dah ada, ikut storyboard tu. Kalau belum ada, cadangkan dulu: apa yang berlaku setiap babak dan ayat yang disebut. Tunggu pengguna setuju.
+   Tulis senarai padanan tu, kemudian terus buat. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
+3. Kalau storyboard dah ada, ikut storyboard tu. Kalau belum ada, tulis sendiri ikut susunan babak contoh dan fakta dalam bahan pengguna: apa yang berlaku setiap babak dan ayat yang disebut.
 4. Salin `enjin/tetapan.py` jadi `enjin/tetapan_saya.py`. Ubah salinan tu sahaja. Laluan bahan pengguna: `../produk-saya/1.jpg`.
 5. Tangkap setiap page: `python enjin/buat.py tangkap "https://alamat-page" ../produk-saya/page-1.jpg`. Fail `.html` pun boleh. Tengok hasilnya: kalau ada popup, gambar kosong atau maklumat peribadi, betulkan dulu. Kalau page tu sekat tangkapan, minta pengguna bagi screenshot panjang.
 6. Kalau ada suara, jalankan `python enjin/buat.py ayat produk-saya/suara.wav` untuk setiap fail. Dua watak: isi `SUARA` sebagai senarai (mula, fail, dari, hingga), dan tambah 1 di hujung kapsyen watak kedua. Babak dan kapsyen mesti ikut masa ayat tu. Kalau belum ada suara, guna `SUARA = None`.
@@ -32,7 +32,7 @@ Folder ni ada satu animation: **3D Phone Scroll + Bubble Morph + Page Assemble**
    - Kapsyen tak tutup benda penting. Kapsyen panjang dipecah dua.
    - Tulisan mesti kontra dengan background. Kalau keluar KURANG, betulkan sebelum tunjuk. Tengok gambar juga.
    - Tiada bahan contoh Mak Teh yang tertinggal: jenama, warna, kapsyen, page, suara.
-8. Tunjuk gambar semak kepada pengguna. Bila dia setuju, jalankan `python enjin/buat.py video tetapan_saya`. Render ambil masa beberapa minit, jadi jalankan di latar belakang.
+8. Semua dah betul: terus jalankan `python enjin/buat.py video tetapan_saya`. Jangan berhenti untuk minta kebenaran render. Tengok semula video siap (gambar setiap babak, bunyi, panjang), betulkan kalau ada yang tak kena, kemudian beri video tu kepada pengguna. Render ambil masa beberapa minit, jadi jalankan di latar belakang.
 
 ## Ingat
 - Bilangan babak bebas. Tak perlu semua jenis: `page` dan `bina` sahaja pun dah cukup untuk video pendek.

@@ -20,9 +20,7 @@ Orang dan tempat dilukis kartun. Produk kekal foto sebenar.
 
 ```
 Baca CLAUDE.md dan PRODUK.md. Buat video ni untuk produk aku.
-Tunjuk preview setiap babak dulu, jangan render lagi.
+Siapkan terus sampai video penuh, dengan suara dan bunyi.
 ```
-
-Dah puas hati, tulis: `Dah okey. Render video penuh.`
 
 Folder `enjin` tak perlu diusik. Claude yang guna.

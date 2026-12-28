@@ -18,8 +18,8 @@ Folder ni ada satu animation: **Drop Reveal + Text Behind**. Satu benda jatuh, p
    - Kegunaan setiap fail, dan babak mana dia masuk. Benda yang jatuh ikut produk: titisan, serbuk atau serpihan.
    - Perkataan besar, nombor dan ayat: dari storyboard dan suara.
    - Gambar yang patut lutsinar tapi masih ada latar: potong sendiri.
-   Tunjuk senarai padanan tu bersama gambar semak. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
-3. Kalau storyboard dah ada, ikut storyboard tu. `1.mp4` untuk babak 1, `2.mp4` untuk babak 2, dan seterusnya. Kalau storyboard belum ada, cadangkan dulu: apa yang berlaku setiap babak dan ayat yang disebut. Tunggu pengguna setuju.
+   Tulis senarai padanan tu, kemudian terus buat. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
+3. Kalau storyboard dah ada, ikut storyboard tu. `1.mp4` untuk babak 1, `2.mp4` untuk babak 2, dan seterusnya. Kalau storyboard belum ada, tulis sendiri ikut susunan babak contoh dan fakta dalam bahan pengguna: apa yang berlaku setiap babak dan ayat yang disebut.
 4. Salin `enjin/tetapan.py` jadi `enjin/tetapan_saya.py`. Ubah salinan tu sahaja. Laluan bahan pengguna: `../produk-saya/1.mp4`.
 5. Kalau ada suara, jalankan `python enjin/buat.py ayat produk-saya/suara.wav`. Babak dan kapsyen mesti ikut masa ayat tu. Kalau belum ada suara, guna `SUARA = None`.
 6. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dan betulkan sendiri dulu:
@@ -33,7 +33,7 @@ Folder ni ada satu animation: **Drop Reveal + Text Behind**. Satu benda jatuh, p
    - Tulisan mesti kontra dengan background. Engine pilih warna sendiri dan tulis nilai kontra setiap babak. Kalau keluar KURANG, betulkan sebelum tunjuk. Tengok gambar juga, jangan percaya nombor sahaja.
    - Tiada bahan contoh Serum Seri yang tertinggal: jenama, logo, warna, kapsyen, klip.
    - Ekspresi orang kena dengan cerita: ada masalah guna `suram`, dah selesai guna `cerah`.
-7. Tunjuk gambar semak kepada pengguna. Bila dia setuju, jalankan `python enjin/buat.py video tetapan_saya`.
+7. Semua dah betul: terus jalankan `python enjin/buat.py video tetapan_saya`. Jangan berhenti untuk minta kebenaran render. Tengok semula video siap (gambar setiap babak, bunyi, panjang), betulkan kalau ada yang tak kena, kemudian beri video tu kepada pengguna.
 
 ## Ingat
 - Bilangan babak bebas. Tak perlu sepuluh.

@@ -23,10 +23,10 @@ Folder ni ada satu animation: **Freeze Time + Disassemble + Reassemble**. Satu b
    - Ada klip orang guna benda dia: keluarkan beberapa gambar dari klip tu. Kenal pasti benda apa, jenis dan modelnya dari tulisan pada benda tu, kemudian guna cara klip (`tetapan_jam_tangan.py`). Pilih saat beku sendiri.
    - Model tak pasti: beritahu apa yang nampak dan tanya. Kalau pengguna pun tak tahu, cadangkan satu model yang sama jenis dan ada dokumen rasmi, dan beritahu nombor tu dari model mana.
    - Tiada storyboard: cadangkan bahagian, fungsi dan nombor sendiri (langkah 3 hingga 5).
-   Tunjuk senarai padanan tu bersama gambar semak. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
+   Tulis senarai padanan tu, kemudian terus buat. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
 3. Senaraikan bahagian dari atas ke bawah: nama, bentuk, ukuran, warna. Ikut gambar sebenar pengguna. Tanya kalau tak pasti.
 4. Cari nombor teknikal dari sumber rasmi (pengeluar, manual, badan pensijilan). Tunjuk nombor dan sumber kepada pengguna. Sumber bercanggah: guna angka paling selamat. Jangan reka nombor.
-5. Cadangkan storyboard: bahagian mana diterangkan, ikut turutan apa, nombor apa, dan ayat narrator. Tunggu pengguna setuju.
+5. Ikut storyboard pengguna. Belum ada: tulis sendiri bahagian mana diterangkan, ikut turutan apa, nombor apa, dan ayat narrator.
 6. Salin `tetapan_jam.py` jadi `tetapan_saya.py` (kapal terbang: salin `tetapan.py`). Ubah salinan tu sahaja. Laluan bahan pengguna: `../produk-saya/buka.mp3`.
    - Satu bahagian boleh ada banyak bentuk dalam `isi`. Lebih teliti bentuk dia, lebih nampak sebenar.
    - **Jentera mesti betul.** Benda yang ada gear, motor atau enjin: cari lukisan dan senarai bahagian dalam manual rasmi dulu. Ikut turutan pemasangan, kedudukan paksi, bilangan skru dan batu. Jangan taburkan gear untuk cantik.
@@ -51,7 +51,7 @@ Folder ni ada satu animation: **Freeze Time + Disassemble + Reassemble**. Satu b
    - Nombor tak terkeluar skrin, dan tak menutup bahagian yang diterangkan.
    - Tulisan mesti kontra dengan background. Engine laraskan sendiri dan beritahu kalau ada warna yang ditukar.
    - Tiada tulisan atau nombor contoh yang tertinggal.
-10. Tunjuk gambar semak kepada pengguna. Bila dia setuju, jalankan `python enjin/buat.py video tetapan_saya`. Render ambil masa beberapa minit, jadi jalankan di latar belakang.
+10. Semua dah betul: terus jalankan `python enjin/buat.py video tetapan_saya`. Jangan berhenti untuk minta kebenaran render. Tengok semula video siap (gambar setiap babak, bunyi, panjang), betulkan kalau ada yang tak kena, kemudian beri video tu kepada pengguna. Render ambil masa beberapa minit, jadi jalankan di latar belakang.
 
 ## Kemasan kamera (pilihan)
 Pengguna minta color grade, chromatic aberration atau nak lagi nampak real: isi `KEMASAN` dalam `tetapan_saya.py`, mula dengan 1 untuk ketiga-tiganya. Jalankan `semak` untuk saat yang sama sebelum dan selepas, dan tunjuk dua gambar tu. Kalau tepi gambar nampak berbayang warna, turunkan `aberration` ke 0.5. Buat paling akhir, lepas semua babak betul.

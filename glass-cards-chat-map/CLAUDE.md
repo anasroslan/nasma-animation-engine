@@ -17,8 +17,8 @@ Folder ni ada satu animation: **Glass Cards + Chat + Live Map**. Kad kaca tunjuk
    - Kegunaan setiap fail, dan babak mana dia masuk. Isi kad kaca, nama dalam chat dan dua tempat atas peta ada dalam storyboard.
    - Perkataan besar, nombor dan ayat: dari storyboard dan suara.
    - Gambar yang patut lutsinar tapi masih ada latar: potong sendiri.
-   Tunjuk senarai padanan tu bersama gambar semak. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
-3. Kalau storyboard dah ada, ikut storyboard tu. Fail bernombor ikut nombor babak. Kalau storyboard belum ada, cadangkan dulu: apa yang berlaku setiap babak dan ayat yang disebut. Tunggu pengguna setuju.
+   Tulis senarai padanan tu, kemudian terus buat. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
+3. Kalau storyboard dah ada, ikut storyboard tu. Fail bernombor ikut nombor babak. Kalau storyboard belum ada, tulis sendiri ikut susunan babak contoh dan fakta dalam bahan pengguna: apa yang berlaku setiap babak dan ayat yang disebut.
 4. Salin `enjin/tetapan.py` jadi `enjin/tetapan_saya.py`. Ubah salinan tu sahaja. Laluan bahan pengguna: `../produk-saya/1.mp4`.
 5. Kalau ada suara, jalankan `python enjin/buat.py ayat produk-saya/suara.wav`. Babak, kad, label dan kapsyen mesti ikut masa ayat tu. Kalau belum ada suara, guna `SUARA = None`.
    Kalau ada babak peta: cari koordinat kawasan mula dan sampai, kemudian `python enjin/buat.py peta "3.0733,101.5185" "3.0850,101.5400" ../produk-saya/peta.json`. Jarak paling elok 1 hingga 6 km. Laluan dikira atas jalan sebenar.
@@ -30,7 +30,7 @@ Folder ni ada satu animation: **Glass Cards + Chat + Live Map**. Kad kaca tunjuk
    - Tulisan mesti kontra dengan background. Kalau keluar KURANG, betulkan sebelum tunjuk. Tengok gambar juga, jangan percaya nombor sahaja.
    - Tiada bahan contoh Dingin yang tertinggal: jenama, logo, warna, kapsyen, gambar.
    - Ekspresi orang kena dengan cerita. Klip yang ada bahagian pelik, guna `potong=(dari, ke)`.
-7. Tunjuk gambar semak kepada pengguna. Bila dia setuju, jalankan `python enjin/buat.py video tetapan_saya`. Render ambil masa beberapa minit, jadi jalankan di latar belakang.
+7. Semua dah betul: terus jalankan `python enjin/buat.py video tetapan_saya`. Jangan berhenti untuk minta kebenaran render. Tengok semula video siap (gambar setiap babak, bunyi, panjang), betulkan kalau ada yang tak kena, kemudian beri video tu kepada pengguna. Render ambil masa beberapa minit, jadi jalankan di latar belakang.
 
 ## Ingat
 - Tak semua kad perlu diguna. Pilih yang bantu cerita. Tiada chat atau tiada peta pun boleh.

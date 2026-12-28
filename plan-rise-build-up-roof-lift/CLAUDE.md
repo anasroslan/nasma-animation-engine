@@ -18,7 +18,7 @@ Folder ni ada satu animation: **Plan Rise + Build-Up + Roof Lift**. Plan atas ke
    - Gambar mana sudut depan, belakang, kiri dan kanan. Ambil bentuk bumbung, warna, jenis tingkap, tiang anjung dan panel hiasan dari situ.
    - Nama bisnes, logo, nombor dan ayat: dari borang, logo, storyboard dan suara.
    - **Plan tak ada, atau gambar tak cukup sudut: minta dulu.** Bentuk bumbung tak boleh diteka dari satu gambar. Plan tanpa ukuran: minta satu ukuran sahaja, contohnya lebar rumah, kemudian kira yang lain ikut nisbah.
-   Tunjuk senarai padanan tu. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
+   Tulis senarai padanan tu, kemudian terus buat. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
 3. Salin `enjin/tetapan.py` jadi `enjin/tetapan_saya.py`. Ubah salinan tu sahaja. Laluan bahan pengguna: `../produk-saya/logo.png`.
 4. Plan dulu: isi `BLOK`, `DINDING`, `BILIK`, `PERABOT`, `SKALA_PLAN = 1`, kemudian `python enjin/buat.py plan tetapan_saya`. Banding dengan plan pengguna: susunan bilik, pintu buka ke mana, tingkap, dan jumlah ukuran.
    - Dinding depan dua bahagian yang segaris mesti guna nombor z yang sama.
@@ -27,10 +27,10 @@ Folder ni ada satu animation: **Plan Rise + Build-Up + Roof Lift**. Plan atas ke
    - Kadar tinggi dinding dengan bumbung. Rumah nampak rendah? Naikkan `TINGGI` atau `CERUN`.
    - Setiap bahagian rumah ada bumbung. Tiada lubang, tiada dinding tembus genting.
    - Bilangan dan kedudukan tingkap di setiap sisi.
-   **Tunjuk plan dan lima sudut ni kepada pengguna. Tunggu dia kata sama, baru buat video.**
-6. Senaraikan bahagian yang orang rumah selalu tanya tapi senang tertinggal: longkang, tangki septik, tangki air, paip, wayar, penebat haba. Tanya pengguna yang mana ada. Buang baris yang tiada dalam `LABEL`.
+   Rumah dah sama dari setiap sudut dan semakan dah lulus: teruskan ke video.
+6. Senaraikan bahagian yang orang rumah selalu tanya tapi senang tertinggal: longkang, tangki septik, tangki air, paip, wayar, penebat haba. Semua dah ada dalam contoh, jadi kekalkan. Buang dari `LABEL` hanya kalau bahan pengguna tunjuk rumah dia memang tiada.
 7. Nombor dalam `LABEL` (dalam lubang, saiz tapak, tebal lantai, saiz paip, cerun) mesti ikut lukisan jurutera atau borang pengguna. Tak tahu nombor dia: tulis fungsi sahaja, jangan reka. Animation ni untuk penerangan, bukan pengganti lukisan jurutera.
-8. Storyboard dan narrator: cadangkan ayat untuk setiap babak ikut turutan dalam `MASA`. Tunggu pengguna setuju. Sebut fakta sahaja; apa yang orang dah nampak tak perlu disebut. Ayat narrator tak ditulis atas skrin.
+8. Storyboard dan narrator: ikut storyboard pengguna. Belum ada: tulis sendiri ayat untuk setiap babak ikut turutan dalam `MASA`. Sebut fakta sahaja; apa yang orang dah nampak tak perlu disebut. Ayat narrator tak ditulis atas skrin.
    - Suara dah ada: `python enjin/buat.py ayat produk-saya/suara.mp3`, isi `AYAT`, kemudian laraskan `MASA` supaya setiap benda muncul masa dia disebut.
    - Belum ada: `SUARA = None`.
 9. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dalam saiz penuh dan betulkan sendiri dulu:
@@ -38,7 +38,7 @@ Folder ni ada satu animation: **Plan Rise + Build-Up + Roof Lift**. Plan atas ke
    - Rumah tak terkeluar bingkai. Tersasar: guna `KAMERA`, nombor titik ditulis oleh `semak`.
    - Nama bilik duduk dalam bilik yang betul, dan logo nampak atas langit senja. Logo gelap: buat versi putih.
    - Tiada tulisan, nombor atau suara contoh yang tertinggal.
-10. Tunjuk gambar semak kepada pengguna. Bila dia setuju, jalankan `python enjin/buat.py video tetapan_saya` di latar belakang. Render ambil masa 20 hingga 40 minit ikut kad grafik. Terhenti separuh jalan: jalankan arahan yang sama, ia sambung.
+10. Semua dah betul: terus jalankan `python enjin/buat.py video tetapan_saya` di latar belakang. Jangan berhenti untuk minta kebenaran render. Tengok semula video siap (gambar setiap babak, bunyi, panjang), betulkan kalau ada yang tak kena, kemudian beri video tu kepada pengguna. Render ambil masa 20 hingga 40 minit ikut kad grafik. Terhenti separuh jalan: jalankan arahan yang sama, ia sambung.
 
 ## Kemasan kamera
 `KEMASAN` dalam `tetapan_saya.py`: color grade, warna pecah nipis di tepi (chromatic aberration) dan butiran filem. Dah dihidupkan. Tepi gambar nampak berbayang warna: turunkan `aberration` ke 0.5. Pengguna tak nak: letak 0.
