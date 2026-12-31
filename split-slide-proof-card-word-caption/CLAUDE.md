@@ -18,7 +18,7 @@ Folder ni ada satu animation: **Split Slide + Proof Card + Word Caption**, untuk
    - Jenama, warna dan ajakan, dari logo, page atau storyboard.
    Tulis senarai padanan tu, kemudian terus buat. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
 3. Video muka belum dipotong? Tawarkan untuk potong dulu: buang bahagian dia berhenti, berfikir, tersangkut dan berulang. Ayat mesti habis, dan senaraikan apa yang dibuang. Kalau video tu dah dipotong oleh pengguna, jangan buang, potong atau ubah suara dia.
-4. Salin `enjin/tetapan.py` jadi `enjin/tetapan_saya.py`. Ubah salinan tu sahaja. Isi `NAMA` dan `VIDEO`, kemudian jalankan `python enjin/buat.py dengar tetapan_saya`. Kau dapat masa setiap perkataan, cadangan kapsyen dan saat potongan.
+4. Salin `enjin/tetapan.py` jadi `enjin/tetapan_saya.py`. Ubah salinan tu sahaja. Isi `NAMA`, `VIDEO` dan `BAHASA`, kemudian jalankan `python enjin/buat.py dengar tetapan_saya`. Kau dapat masa setiap perkataan, cadangan kapsyen dan saat potongan.
 5. Storyboard: ikut storyboard pengguna. Kalau belum ada, tulis sendiri dari ayat yang dia sebut: ayat, dan bukti apa yang keluar masa ayat tu disebut. Ujian: kalau suara ditutup, orang masih faham ayat tu?
 6. Isi `tetapan_saya.py`:
    - `BUKTI`: jenis `split`, `penuh`, `mesej` atau `dekat`. Kalau pengguna pegang phone dan skrin tu memang bukti dia, guna `dekat`: kamera zoom ke skrin sebenar dalam rakaman, lebih dipercayai daripada panel. `mula` dan `tamat` duduk tepat pada potongan video.

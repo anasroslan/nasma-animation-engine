@@ -9,6 +9,8 @@ PANJANG = 14                        # hanya untuk contoh tanpa VIDEO
 LEMBUT = 0                          # 0 asal, 1 lembut, 2 lagi lembut. Untuk suara yang bingit
 KETUK = 1                           # bunyi ketuk kecil bila bukti keluar. 0 = tiada
 
+BAHASA = "ms"                       # bahasa yang disebut: "ms", "en", "zh", "ta". None = kenal sendiri
+
 # WARNA DAN TULISAN
 WARNA = "#FFC81E"                   # label, garisan dan butang
 WARNA_PANEL = "#181818"
@@ -42,7 +44,7 @@ KAPSYEN = [(0, "MUKA ANDA DULU"), (2, "PANEL TURUN"), (3.5, "MUKA TURUN SEKALI")
 # SAIZ LAIN. 1920 = 9:16 (Story, Reels). 1350 = 4:5 (feed). Jangan potong dari video 9:16 yang dah siap: render semula dengan susunan sendiri
 TINGGI = 1920
 MUKA_Y = [(0, 0)]                   # hanya untuk 1350: (saat, y) paras atas rakaman yang nampak, supaya muka atau phone sentiasa dalam bingkai. Bergerak perlahan antara dua titik
-# Untuk 1350, permulaan yang elok: PANEL 580, KAPSYEN_Y 1265, SAIZ_KAPSYEN 76
+# Untuk 1350, permulaan yang elok: PANEL 580, KAPSYEN_Y 1205, SAIZ_KAPSYEN 60
 
 # TRANSITION CAHAYA API (light leak): (saat potongan, panjang). Sekali sahaja, contohnya antara hook dan isi. Kosong = tiada
 CAHAYA = []

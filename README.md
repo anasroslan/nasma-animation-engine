@@ -20,6 +20,7 @@ Engine animation untuk buat video produk anda dengan Claude Code. Setiap folder 
 | [![3D Phone Scroll + Bubble Morph + Page Assemble](phone-scroll-bubble-morph-page-assemble/gambar.jpg)<br>**3D Phone Scroll + Bubble Morph + Page Assemble**](phone-scroll-bubble-morph-page-assemble) | Kelas online, sales page, website, app, sistem tempahan, kedai online, e-book, template |
 | [![Plan Rise + Build-Up + Roof Lift](plan-rise-build-up-roof-lift/gambar.jpg)<br>**Plan Rise + Build-Up + Roof Lift**](plan-rise-build-up-roof-lift) | Kontraktor, pemaju, arkitek, ejen hartanah, renovation, homestay, chalet, kedai |
 | [![Split Slide + Proof Card + Word Caption](split-slide-proof-card-word-caption/gambar.jpg)<br>**Split Slide + Proof Card + Word Caption**](split-slide-proof-card-word-caption) | Video muka sendiri: iklan, tips, tutorial, servis, kelas, ejen, produk yang perlukan bukti |
+| [![Light Leak + Phone Zoom](light-leak-phone-zoom/gambar.jpg)<br>**Light Leak + Phone Zoom**](light-leak-phone-zoom) | Video muka sendiri yang tunjuk skrin phone: app, website, kedai online, order masuk, chat customer |
 
 ## Cara ambil satu animation
 

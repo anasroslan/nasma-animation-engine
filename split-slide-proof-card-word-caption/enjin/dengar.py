@@ -14,10 +14,10 @@ def potongan(f, fps=30):
     import numpy as np
     d = beza(f, fps)
     return [round(i/fps, 2) for i in range(1, len(d)) if d[i] > 2.5 and d[i] == d[max(0, i-3):i+4].max() and d[i] > 3*np.median(np.r_[d[max(1, i-8):i], d[i+1:i+9]])]
-def kata(f, simpan):
+def kata(f, simpan, bahasa="ms"):
     if simpan.exists() and simpan.stat().st_mtime > f.stat().st_mtime: return json.loads(simpan.read_text(encoding="utf-8"))
     from faster_whisper import WhisperModel
-    m = WhisperModel("small", device="cpu", compute_type="int8"); s, _ = m.transcribe(str(f), language="ms", word_timestamps=True, condition_on_previous_text=False)
+    m = WhisperModel("small", device="cpu", compute_type="int8"); s, _ = m.transcribe(str(f), language=bahasa, word_timestamps=True, condition_on_previous_text=False)
     k = [[round(w.start, 2), round(w.end, 2), w.word.strip()] for x in s for w in x.words]
     for i in range(len(k)-1, 0, -1):      # "berjam" + "-jam" jadi satu perkataan
         if k[i][2][:1] == "-": k[i-1][1] = k[i][1]; k[i-1][2] += k.pop(i)[2]

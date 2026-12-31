@@ -5,12 +5,13 @@ import importlib, pathlib, subprocess, sys
 SINI = pathlib.Path(__file__).parent; sys.path.insert(0, str(SINI)); sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 arah = sys.argv[1] if len(sys.argv) > 1 else "semak"; nm = (sys.argv[2] if len(sys.argv) > 2 else "tetapan").removesuffix(".py"); t = importlib.import_module(nm)
 import dengar
+BHS = getattr(t, "BAHASA", "ms")
 HASIL = SINI.parent/"hasil"; KERJA = SINI/"_kerja"; HASIL.mkdir(exist_ok=True); KERJA.mkdir(exist_ok=True); V = (SINI/t.VIDEO).resolve() if t.VIDEO else None
 s = [f"Fail tak jumpa: {x}" for x in [t.VIDEO, *(b.get("gambar") for b in t.BUKTI)] if x and not (SINI/x).exists()]
 if s: raise SystemExit("\n".join(s))
 if arah == "dengar":
     if not V: raise SystemExit("Isi VIDEO dulu.")
-    k = dengar.kata(V, KERJA/f"kata-{t.NAMA}.json"); print("PERKATAAN"); print(" ".join(f"{a}:{w}" for a, _, w in k)); print("\nPOTONGAN (saat):", dengar.potongan(V)); print("\nKAPSYEN = ["); [print(f" ({a}, {w!r}),") for a, w in dengar.kapsyen(k)]; print("]"); sys.exit()
+    k = dengar.kata(V, KERJA/f"kata-{t.NAMA}-{BHS or 'auto'}.json", BHS); print("PERKATAAN"); print(" ".join(f"{a}:{w}" for a, _, w in k)); print("\nPOTONGAN (saat):", dengar.potongan(V)); print("\nKAPSYEN = ["); [print(f" ({a}, {w!r}),") for a, w in dengar.kapsyen(k)]; print("]"); sys.exit()
 B = t.BUKTI; saat = dengar.panjang(V) if V else t.PANJANG
 for i, b in enumerate(B, 1):
     if b["jenis"] not in ("split", "penuh", "mesej", "dekat"): s.append(f"Bukti {i}: jenis '{b['jenis']}' tak ada.")
@@ -19,7 +20,7 @@ for i, b in enumerate(B, 1):
     if i < len(B) and b["tamat"] > B[i]["mula"]+.001: s.append(f"Bukti {i} bertindih dengan bukti {i+1}.")
     if i < len(B) and 0 < B[i]["mula"]-b["tamat"] < .5: s.append(f"Antara bukti {i} dan {i+1}, muka keluar kurang setengah saat dan nampak macam berkelip. Sambungkan.")
 if s: raise SystemExit("\n".join(s))
-K = t.KAPSYEN or (dengar.kapsyen(dengar.kata(V, KERJA/f"kata-{t.NAMA}.json")) if V else [])
+K = t.KAPSYEN or (dengar.kapsyen(dengar.kata(V, KERJA/f"kata-{t.NAMA}-{BHS or 'auto'}.json", BHS)) if V else [])
 if V and arah == "semak":
     P = dengar.potongan(V)
     for i, b in enumerate(B, 1):
