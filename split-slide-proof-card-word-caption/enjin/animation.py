@@ -58,7 +58,7 @@ class Filem:
             if b["jenis"] != "split": continue
             if s.S and s.S[-1][1] == b["a"]: s.S[-1][1] = b["z"]
             else: s.S.append([b["a"], b["z"]])
-        s.turun = t.PANEL+40-t.MUKA_ATAS if s.H < H else max(0, t.PANEL+40-t.MUKA_ATAS)
+        s.turun_ = lambda m: t.PANEL+40-m if s.H < H else max(0, t.PANEL+40-m); s.turun = s.turun_(t.MUKA_ATAS)
     def muka(s, n):
         if s.muka_: return s.muka_.ambil(n)
         f = np.empty((H, W, 3), np.uint8); f[:] = np.linspace((214, 205, 190), (150, 140, 120), H)[:, None]; cv2.ellipse(f, (540, 1920), (470, 840), 0, 180, 360, (96, 84, 70), -1, cv2.LINE_AA); cv2.circle(f, (540, 850), 230, (120, 106, 90), -1, cv2.LINE_AA); return f
@@ -94,7 +94,7 @@ class Filem:
                 if b.get("malap"): y = b["malap"]; f = (f*(1-.93*e*np.clip((np.arange(H)-y)/70, 0, 1))[:, None, None]).astype(np.uint8)
             elif b["jenis"] == "split":      # panel dan muka turun sekali, naik balik sebelum potongan
                 A, Z = next(v for v in s.S if v[0] <= n < v[1]); e = min(io((n-A+1)/(FPS/2)), io((Z-n)/(FPS*.4))); P = t.PANEL
-                f = cv2.warpAffine(s.zum(s.muka(n), n), np.float32([[1, 0, 0], [0, 1, s.turun*e-Y*(1-e)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                f = cv2.warpAffine(s.zum(s.muka(n), n), np.float32([[1, 0, 0], [0, 1, s.turun_(b.get("muka_atas", t.MUKA_ATAS))*e-Y*(1-e)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
                 p = np.empty((P, W, 3), np.uint8); p[:] = bgr(t.WARNA_PANEL); y = ATAS if lab is not None else 0; p[y:] = s.isi(b, n, W, P-y)
                 if lab is not None: tampal(p, lab, 540, ikut(H, 78, 47), 1, al)
                 h = int(round(P*e)); f[:h] = p[P-h:]; f[max(0, h-3):h+3] = bgr(t.WARNA)

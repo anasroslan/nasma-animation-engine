@@ -28,6 +28,7 @@ MUKA_ATAS = 540                     # paras atas kepala dalam rakaman, piksel. M
 #   gambar  foto atau klip
 #   potong  (dari, ke) saat dalam klip. Klip dilajukan atau diperlahankan ikut panjang bukti
 #   dari, ke   (x, y, lebar) kawasan yang ditunjuk, dalam piksel gambar asal. Kamera bergerak dari kawasan pertama ke kawasan kedua. None = satu gambar
+#   muka_atas   untuk "split" (pilihan): paras kepala masa bukti ni, kalau rakaman tu lain daripada MUKA_ATAS. Contohnya hook dan isi dari dua rakaman
 #   label   tulisan kuning kecil di atas
 #   garis   untuk "mesej": [(x0, y, x1, saat), ...] garisan bawah ayat penting, piksel gambar asal
 #   acuan   untuk "dekat": (saat, x, y, lebar, tinggi, sudut) skrin phone dalam rakaman pada satu saat yang jelas. x, y ialah titik yang nak ditonjolkan
