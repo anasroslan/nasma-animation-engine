@@ -1,11 +1,18 @@
 # Transkrip setiap perkataan dan senarai potongan dalam video. Jangan ubah.
 import json, subprocess
 def panjang(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True, check=True).stdout)
+def beza(f, fps):
+    """Beza setiap bingkai dengan bingkai sebelumnya."""
+    import numpy as np
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-an", "-vf", f"fps={fps},scale=90:160,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout, np.uint8).reshape(-1, 14400).astype(np.int16)
+    return np.array([0]+[np.abs(q-p).mean() for p, q in zip(x, x[1:])])
+def rentak(f):
+    """60 kalau rakaman asal 50 fps ke atas, supaya pergerakan muka tak berubah. Selain tu 30."""
+    a, b = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", str(f)], capture_output=True, text=True, check=True).stdout.strip().split(",")[0].split("/"); return 60 if int(a)/int(b) > 45 else 30
 def potongan(f, fps=30):
     """Saat rakaman bertukar, supaya bukti masuk tepat pada potongan. Potongan = beza yang jauh lebih besar daripada gerakan di kiri dan kanannya."""
     import numpy as np
-    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-an", "-vf", f"fps={fps},scale=90:160,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout, np.uint8).reshape(-1, 14400).astype(np.int16)
-    d = np.array([0]+[np.abs(q-p).mean() for p, q in zip(x, x[1:])])
+    d = beza(f, fps)
     return [round(i/fps, 2) for i in range(1, len(d)) if d[i] > 2.5 and d[i] == d[max(0, i-3):i+4].max() and d[i] > 3*np.median(np.r_[d[max(1, i-8):i], d[i+1:i+9]])]
 def kata(f, simpan):
     if simpan.exists() and simpan.stat().st_mtime > f.stat().st_mtime: return json.loads(simpan.read_text(encoding="utf-8"))

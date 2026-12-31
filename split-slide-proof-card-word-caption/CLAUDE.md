@@ -40,6 +40,7 @@ Folder ni ada satu animation: **Split Slide + Proof Card + Word Caption**, untuk
 
 ## Ingat
 - Muka dan suara kekal asal. Jangan guna efek yang ubah muka.
+- Rakaman 60 fps dirender 60 fps, supaya pergerakan muka tak nampak tersekat. Engine kenal sendiri. Jangan turunkan ke 30, termasuk masa kecilkan fail.
 - Tak perlu logo di hujung. Muka pengguna tu sendiri dah jadi pengenalan.
 - `dengar` kali pertama muat turun model, jadi perlukan internet. Semua jalan dalam komputer pengguna, rakaman tak dihantar keluar.
 - Video 40 saat ambil beberapa minit untuk render. Jalankan di background, satu render pada satu masa.

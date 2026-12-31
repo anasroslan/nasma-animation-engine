@@ -2,7 +2,8 @@
 import hashlib, pathlib, subprocess
 import cv2, numpy as np
 import dengar, tulis
-W, H, FPS = 1080, 1920, 30; SINI = pathlib.Path(__file__).parent; KERJA = SINI/"_kerja"; ATAS = 140
+W, H, FPS = 1080, 1920, 30      # FPS ditukar jadi 60 bila rakaman muka 60 fps
+SINI = pathlib.Path(__file__).parent; KERJA = SINI/"_kerja"; ATAS = 140
 FOTO = (".jpg", ".jpeg", ".png", ".webp")
 io = lambda x: (lambda q: q*q*(3-2*q))(min(1, max(0, x)))
 keluar = lambda x: 1-(1-min(1, max(0, x)))**3
@@ -30,12 +31,19 @@ def tampal(f, o, cx, cy, s=1., al=1.):
     o = o[y0-yi:y1-yi, x0-xi:x1-xi].astype(np.float32); a = o[..., 3:]/255*al; f[y0:y1, x0:x1] = (f[y0:y1, x0:x1]*(1-a)+o[..., :3]*a+.5).astype(np.uint8)
 class Filem:
     def __init__(s, t, K):
+        global FPS
+        if t.VIDEO: FPS = dengar.rentak((SINI/t.VIDEO).resolve())
         s.t = t; s.K = K; KERJA.mkdir(exist_ok=True); s.muka_ = None; s.saat = t.PANJANG
         if t.VIDEO:
             v = (SINI/t.VIDEO).resolve(); s.muka_ = Klip(salin(v, f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", "muka")); s.saat = s.muka_.n/FPS
         s.N = round(s.saat*FPS); d = tulis.buat(t, K); s.O = {x.stem: cv2.imread(str(x), -1) for x in d.glob("*.png")}; s.B = []
+        D = dengar.beza(v, FPS) if t.VIDEO else None
+        def tepat(q):      # bukti masuk tepat pada bingkai potongan rakaman, tak terkeluar satu dua bingkai
+            n = round(q*FPS)
+            if D is None or not 4 < n < len(D)-4: return n
+            j = n-3+int(D[n-3:n+4].argmax()); return j if D[j] > 2.5 and D[j] > 3*np.median(D[max(1, j-9):j+10]) else n
         for i, b in enumerate(t.BUKTI):
-            f = (SINI/b["gambar"]).resolve(); b = dict(b, a=round(b["mula"]*FPS), z=min(s.N, round(b["tamat"]*FPS)), foto=None, klip=None)
+            f = (SINI/b["gambar"]).resolve(); b = dict(b, a=tepat(b["mula"]), z=min(s.N, tepat(b["tamat"])), foto=None, klip=None)
             if f.suffix.lower() in FOTO:
                 g = cv2.imdecode(np.fromfile(str(f), np.uint8), cv2.IMREAD_UNCHANGED); b["foto"] = g if g.ndim == 3 and g.shape[2] == 3 else cv2.cvtColor(g, cv2.COLOR_BGRA2BGR if g.ndim == 3 else cv2.COLOR_GRAY2BGR); b["ig"] = b["foto"].shape[:2]
             else:
@@ -60,11 +68,11 @@ class Filem:
         t = s.t; T = n/FPS; i, b = next(((i, b) for i, b in enumerate(s.B) if b["a"] <= n < b["z"]), (0, None)); lab = s.O.get(f"p{i}") if b else None
         if not b:
             f = s.muka(n); a = max([x["z"] for x in s.B if x["z"] <= n], default=None); z = min([x["a"] for x in s.B if x["a"] > n], default=s.N)
-            if a is not None and z < s.N and z-a >= 90: k = 1+.06*io((n-a)/(z-a)); f = cv2.warpAffine(f, np.float32([[k, 0, 540*(1-k)], [0, k, 760*(1-k)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            if a is not None and z < s.N and z-a >= 3*FPS: k = 1+.06*io((n-a)/(z-a)); f = cv2.warpAffine(f, np.float32([[k, 0, 540*(1-k)], [0, k, 760*(1-k)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         else:
             q = (n-b["a"])/FPS; al = keluar((q-.08)/.15)
             if b["jenis"] == "split":      # panel dan muka turun sekali, naik balik sebelum potongan
-                A, Z = next(v for v in s.S if v[0] <= n < v[1]); e = min(io((n-A+1)/15), io((Z-n)/12)); P = t.PANEL
+                A, Z = next(v for v in s.S if v[0] <= n < v[1]); e = min(io((n-A+1)/(FPS/2)), io((Z-n)/(FPS*.4))); P = t.PANEL
                 f = cv2.warpAffine(s.muka(n), np.float32([[1, 0, 0], [0, 1, s.turun*e]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
                 p = np.empty((P, W, 3), np.uint8); p[:] = bgr(t.WARNA_PANEL); y = ATAS if lab is not None else 0; p[y:] = s.isi(b, n, W, P-y)
                 if lab is not None: tampal(p, lab, 540, 78, 1, al)
