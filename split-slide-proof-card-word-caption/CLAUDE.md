@@ -25,7 +25,7 @@ Folder ni ada satu animation: **Split Slide + Proof Card + Word Caption**, untuk
    - `dari` dan `ke`: kawasan yang ditunjuk. Isi yang penting mesti besar dan boleh dibaca. Teks jangan terpotong di tepi.
    - `MUKA_ATAS`: ambil satu gambar dari video dan ukur paras atas kepala.
    - `KAPSYEN`: tulis sendiri ikut cadangan `dengar`, 1 hingga 3 perkataan. Betulkan perkataan yang tersalah dengar.
-   - `TINGGI`: 1920 untuk Story dan Reels, 1350 untuk feed (4:5). Kalau pengguna minta dua-dua, render dua kali dengan dua fail tetapan. Untuk 1350, isi `MUKA_Y` dan pastikan ia berubah tepat pada bingkai potongan video.
+   - `TINGGI`: 1920 untuk Story dan Reels, 1350 untuk feed Instagram (4:5), 1620 untuk feed Facebook (2:3). Kalau pengguna minta lebih daripada satu, render sekali setiap saiz dengan fail tetapan sendiri. Untuk 1350 dan 1620, isi `MUKA_Y` dan pastikan ia berubah tepat pada bingkai potongan video.
    - `LEMBUT`: 1 atau 2 kalau suara bingit. Nada suara jangan diubah.
 7. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dan betulkan sendiri dulu:
    - Saat pertama tunjuk muka bercakap.

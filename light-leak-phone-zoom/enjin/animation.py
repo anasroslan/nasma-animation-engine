@@ -7,6 +7,7 @@ SINI = pathlib.Path(__file__).parent; KERJA = SINI/"_kerja"; ATAS = 140
 FOTO = (".jpg", ".jpeg", ".png", ".webp")
 io = lambda x: (lambda q: q*q*(3-2*q))(min(1, max(0, x)))
 keluar = lambda x: 1-(1-min(1, max(0, x)))**3
+def ikut(H, a, b): return round(b+(a-b)*(H-1350)/570)      # a untuk tinggi 1920, b untuk 1350, dan antara dua tu untuk saiz lain macam 1620 (2:3)
 def bgr(h): return tulis.rgb(h)[::-1]
 def salin(f, tapis, nama):
     """Salinan yang setiap bingkainya boleh dibuka terus."""
@@ -84,7 +85,7 @@ class Filem:
         ih, iw = b["ig"]; muat = max(iw, ih*w/h) if b["jenis"] == "split" and not b.get("dari") else iw; A = b.get("dari") or ((iw-muat)/2, (ih-muat*h/w)/2, muat); Z = b.get("ke") or (A[0]+A[2]*.02, A[1]+A[2]*.02*h/w, A[2]*.96); e = io((u-.1)/.8); x, y, v = (p+(q-p)*e for p, q in zip(A, Z)); g = w/v; s.ada = max(0, round(-y*g)), min(h, round((ih-y)*g))
         return cv2.warpAffine(m, np.float32([[g, 0, -x*g], [0, g, -y*g]]), (w, h), flags=cv2.INTER_AREA if g < .6 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=bgr(s.t.WARNA_PANEL))
     def go(s, n):
-        t = s.t; T = n/FPS; H, Y = s.H, s.y(n); ATAS = 140 if H == 1920 else 92; i, b = next(((i, b) for i, b in enumerate(s.B) if b["a"] <= n < b["z"]), (0, None)); lab = s.O.get(f"p{i}") if b else None
+        t = s.t; T = n/FPS; H, Y = s.H, s.y(n); ATAS = ikut(H, 140, 92); i, b = next(((i, b) for i, b in enumerate(s.B) if b["a"] <= n < b["z"]), (0, None)); lab = s.O.get(f"p{i}") if b else None
         if not b:
             f = s.muka(n); a = max([x["z"] for x in s.B if x["z"] <= n], default=None); z = min([x["a"] for x in s.B if x["a"] > n], default=s.N)
             if getattr(t, "ZUM", []): f = s.zum(f, n)
@@ -100,15 +101,15 @@ class Filem:
                 A, Z = next(v for v in s.S if v[0] <= n < v[1]); e = min(io((n-A+1)/(FPS/2)), io((Z-n)/(FPS*.4))); P = t.PANEL
                 f = cv2.warpAffine(s.muka(n), np.float32([[1, 0, 0], [0, 1, s.turun*e-Y*(1-e)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
                 p = np.empty((P, W, 3), np.uint8); p[:] = bgr(t.WARNA_PANEL); y = ATAS if lab is not None else 0; p[y:] = s.isi(b, n, W, P-y)
-                if lab is not None: tampal(p, lab, 540, 78 if H == 1920 else 47, 1, al)
+                if lab is not None: tampal(p, lab, 540, ikut(H, 78, 47), 1, al)
                 h = int(round(P*e)); f[:h] = p[P-h:]; f[max(0, h-3):h+3] = bgr(t.WARNA)
             elif b["jenis"] == "penuh":
-                f = s.kabur(n, Y); o = s.isi(b, n, 1000, 1170 if H == 1920 else 960); o = o[s.ada[0]:s.ada[1]]; h, w = o.shape[:2]; cy = 860 if H == 1920 else 620; m = np.zeros((h, w), np.uint8); R = 28; cv2.rectangle(m, (R, 0), (w-R-1, h), 255, -1); cv2.rectangle(m, (0, R), (w, h-R-1), 255, -1); [cv2.circle(m, c, R, 255, -1, cv2.LINE_AA) for c in ((R, R), (w-R-1, R), (R, h-R-1), (w-R-1, h-R-1))]
+                f = s.kabur(n, Y); o = s.isi(b, n, 1000, ikut(H, 1170, 960)); o = o[s.ada[0]:s.ada[1]]; h, w = o.shape[:2]; cy = ikut(H, 860, 620); m = np.zeros((h, w), np.uint8); R = 28; cv2.rectangle(m, (R, 0), (w-R-1, h), 255, -1); cv2.rectangle(m, (0, R), (w, h-R-1), 255, -1); [cv2.circle(m, c, R, 255, -1, cv2.LINE_AA) for c in ((R, R), (w-R-1, R), (R, h-R-1), (w-R-1, h-R-1))]
                 tampal(f, np.dstack([o, m]), 540, cy, 1, min(1, q/.1+.3))
                 if lab is not None: tampal(f, lab, 540, cy-h/2-52, 1.15, al)
             else:
                 f = s.kabur(n, Y)
-                o = b["foto"]; g = min(980/o.shape[1], (1000 if H == 1920 else 800)/o.shape[0]); cy = 860 if H == 1920 else 620; o = cv2.resize(o, None, fx=g, fy=g, interpolation=cv2.INTER_CUBIC if g > 1 else cv2.INTER_AREA); h, w = o.shape[:2]; m = np.zeros((h, w), np.uint8); R = 28; cv2.rectangle(m, (R, 0), (w-R-1, h), 255, -1); cv2.rectangle(m, (0, R), (w, h-R-1), 255, -1); [cv2.circle(m, c, R, 255, -1, cv2.LINE_AA) for c in ((R, R), (w-R-1, R), (R, h-R-1), (w-R-1, h-R-1))]
+                o = b["foto"]; g = min(980/o.shape[1], ikut(H, 1000, 800)/o.shape[0]); cy = ikut(H, 860, 620); o = cv2.resize(o, None, fx=g, fy=g, interpolation=cv2.INTER_CUBIC if g > 1 else cv2.INTER_AREA); h, w = o.shape[:2]; m = np.zeros((h, w), np.uint8); R = 28; cv2.rectangle(m, (R, 0), (w-R-1, h), 255, -1); cv2.rectangle(m, (0, R), (w, h-R-1), 255, -1); [cv2.circle(m, c, R, 255, -1, cv2.LINE_AA) for c in ((R, R), (w-R-1, R), (R, h-R-1), (w-R-1, h-R-1))]
                 for x0, y, x1, m0 in b.get("garis", []):
                     if q > m0: cv2.rectangle(o, (int(x0*g), int(y*g)), (int((x0+(x1-x0)*keluar((q-m0)/.3))*g), int(y*g)+7), bgr(t.WARNA), -1)
                 k = (.94+.06*keluar(q/.2))*(1+.03*(n-b["a"])/(b["z"]-b["a"])); tampal(f, np.dstack([o, m]), 540, cy, k, min(1, q/.1+.3))
