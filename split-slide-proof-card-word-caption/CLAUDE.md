@@ -21,7 +21,7 @@ Folder ni ada satu animation: **Split Slide + Proof Card + Word Caption**, untuk
 4. Salin `enjin/tetapan.py` jadi `enjin/tetapan_saya.py`. Ubah salinan tu sahaja. Isi `NAMA` dan `VIDEO`, kemudian jalankan `python enjin/buat.py dengar tetapan_saya`. Kau dapat masa setiap perkataan, cadangan kapsyen dan saat potongan.
 5. Storyboard: ikut storyboard pengguna. Kalau belum ada, tulis sendiri dari ayat yang dia sebut: ayat, dan bukti apa yang keluar masa ayat tu disebut. Ujian: kalau suara ditutup, orang masih faham ayat tu?
 6. Isi `tetapan_saya.py`:
-   - `BUKTI`: jenis `split`, `penuh` atau `mesej`. `mula` dan `tamat` duduk tepat pada potongan video.
+   - `BUKTI`: jenis `split`, `penuh`, `mesej` atau `dekat`. Kalau pengguna pegang phone dan skrin tu memang bukti dia, guna `dekat`: kamera zoom ke skrin sebenar dalam rakaman, lebih dipercayai daripada panel. `mula` dan `tamat` duduk tepat pada potongan video.
    - `dari` dan `ke`: kawasan yang ditunjuk. Isi yang penting mesti besar dan boleh dibaca. Teks jangan terpotong di tepi.
    - `MUKA_ATAS`: ambil satu gambar dari video dan ukur paras atas kepala.
    - `KAPSYEN`: tulis sendiri ikut cadangan `dengar`, 1 hingga 3 perkataan. Betulkan perkataan yang tersalah dengar.

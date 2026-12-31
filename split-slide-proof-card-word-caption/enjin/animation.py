@@ -1,7 +1,7 @@
 # Split Slide + Proof Card + Word Caption. go(n) lukis satu bingkai. Jangan ubah.
 import hashlib, pathlib, subprocess
 import cv2, numpy as np
-import dengar, tulis
+import dekat, dengar, tulis
 W, H, FPS = 1080, 1920, 30      # FPS ditukar jadi 60 bila rakaman muka 60 fps
 SINI = pathlib.Path(__file__).parent; KERJA = SINI/"_kerja"; ATAS = 140
 FOTO = (".jpg", ".jpeg", ".png", ".webp")
@@ -43,6 +43,8 @@ class Filem:
             if D is None or not 4 < n < len(D)-4: return n
             j = n-3+int(D[n-3:n+4].argmax()); return j if D[j] > 2.5 and D[j] > 3*np.median(D[max(1, j-9):j+10]) else n
         for i, b in enumerate(t.BUKTI):
+            if b["jenis"] == "dekat":
+                b = dict(b, a=tepat(b["mula"]), z=min(s.N, tepat(b["tamat"]))); q = b["acuan"]; b["jejak"] = dekat.ikut(s.muka_.ambil, b["a"], b["z"], (round(q[0]*FPS), *q[1:])); s.B.append(b); continue
             f = (SINI/b["gambar"]).resolve(); b = dict(b, a=tepat(b["mula"]), z=min(s.N, tepat(b["tamat"])), foto=None, klip=None)
             if f.suffix.lower() in FOTO:
                 g = cv2.imdecode(np.fromfile(str(f), np.uint8), cv2.IMREAD_UNCHANGED); b["foto"] = g if g.ndim == 3 and g.shape[2] == 3 else cv2.cvtColor(g, cv2.COLOR_BGRA2BGR if g.ndim == 3 else cv2.COLOR_GRAY2BGR); b["ig"] = b["foto"].shape[:2]
@@ -71,7 +73,10 @@ class Filem:
             if a is not None and z < s.N and z-a >= 3*FPS: k = 1+.06*io((n-a)/(z-a)); f = cv2.warpAffine(f, np.float32([[k, 0, 540*(1-k)], [0, k, 760*(1-k)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         else:
             q = (n-b["a"])/FPS; al = keluar((q-.08)/.15)
-            if b["jenis"] == "split":      # panel dan muka turun sekali, naik balik sebelum potongan
+            if b["jenis"] == "dekat":      # kamera zoom ke skrin phone dalam rakaman, label tak perlu
+                e = io((q-b.get("lepas", .3))/b.get("lama", 1)); f = dekat.kamera(s.muka(n), b["jejak"][n-b["a"]], e, b["acuan"][3], b.get("lebar", 1000), b.get("tuju", (540, 800)))
+                if b.get("malap"): y = b["malap"]; f = (f*(1-.93*e*np.clip((np.arange(H)-y)/70, 0, 1))[:, None, None]).astype(np.uint8)
+            elif b["jenis"] == "split":      # panel dan muka turun sekali, naik balik sebelum potongan
                 A, Z = next(v for v in s.S if v[0] <= n < v[1]); e = min(io((n-A+1)/(FPS/2)), io((Z-n)/(FPS*.4))); P = t.PANEL
                 f = cv2.warpAffine(s.muka(n), np.float32([[1, 0, 0], [0, 1, s.turun*e]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
                 p = np.empty((P, W, 3), np.uint8); p[:] = bgr(t.WARNA_PANEL); y = ATAS if lab is not None else 0; p[y:] = s.isi(b, n, W, P-y)

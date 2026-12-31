@@ -25,6 +25,6 @@ def campur(t, video, saat, keluar):
         v = baca(video)[:n]; v = lembut(v, t.LEMBUT) if t.LEMBUT else v; x[:len(v)] = v
         r = np.sqrt((x[np.abs(x) > .01]**2).mean()) if (np.abs(x) > .01).any() else 1; x *= .16/r
     k = np.arange(int(.16*SR))/SR
-    for i, b in enumerate(t.BUKTI):
+    for i, b in enumerate(b for b in t.BUKTI if b["jenis"] != "dekat"):
         a = int(b["mula"]*SR); p = .85+.05*(i % 4); q = (np.sin(2*np.pi*330*p*k)+.4*np.sin(2*np.pi*742*p*k))*np.exp(-k*38)*np.minimum(1, k/.002)*.012*t.KETUK; z = min(n, a+len(q)); x[a:z] += q[:z-a]
     w = wave.open(str(keluar), "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1)*32767).astype("<i2").tobytes()); w.close()

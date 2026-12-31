@@ -6,14 +6,14 @@ SINI = pathlib.Path(__file__).parent; sys.path.insert(0, str(SINI)); sys.stdout.
 arah = sys.argv[1] if len(sys.argv) > 1 else "semak"; nm = (sys.argv[2] if len(sys.argv) > 2 else "tetapan").removesuffix(".py"); t = importlib.import_module(nm)
 import dengar
 HASIL = SINI.parent/"hasil"; KERJA = SINI/"_kerja"; HASIL.mkdir(exist_ok=True); KERJA.mkdir(exist_ok=True); V = (SINI/t.VIDEO).resolve() if t.VIDEO else None
-s = [f"Fail tak jumpa: {x}" for x in [t.VIDEO, *(b["gambar"] for b in t.BUKTI)] if x and not (SINI/x).exists()]
+s = [f"Fail tak jumpa: {x}" for x in [t.VIDEO, *(b.get("gambar") for b in t.BUKTI)] if x and not (SINI/x).exists()]
 if s: raise SystemExit("\n".join(s))
 if arah == "dengar":
     if not V: raise SystemExit("Isi VIDEO dulu.")
     k = dengar.kata(V, KERJA/f"kata-{t.NAMA}.json"); print("PERKATAAN"); print(" ".join(f"{a}:{w}" for a, _, w in k)); print("\nPOTONGAN (saat):", dengar.potongan(V)); print("\nKAPSYEN = ["); [print(f" ({a}, {w!r}),") for a, w in dengar.kapsyen(k)]; print("]"); sys.exit()
 B = t.BUKTI; saat = dengar.panjang(V) if V else t.PANJANG
 for i, b in enumerate(B, 1):
-    if b["jenis"] not in ("split", "penuh", "mesej"): s.append(f"Bukti {i}: jenis '{b['jenis']}' tak ada.")
+    if b["jenis"] not in ("split", "penuh", "mesej", "dekat"): s.append(f"Bukti {i}: jenis '{b['jenis']}' tak ada.")
     if b["tamat"]-b["mula"] < .5: s.append(f"Bukti {i}: kurang setengah saat, orang tak sempat nampak.")
     if b["tamat"] > saat+.1: s.append(f"Bukti {i}: tamat selepas video habis.")
     if i < len(B) and b["tamat"] > B[i]["mula"]+.001: s.append(f"Bukti {i} bertindih dengan bukti {i+1}.")

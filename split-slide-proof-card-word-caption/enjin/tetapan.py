@@ -22,11 +22,15 @@ MUKA_ATAS = 540                     # paras atas kepala dalam rakaman, piksel. M
 #   jenis  "split"   panel turun dari atas, muka turun sekali ke bawah. Dua split yang bersambung tak naik semula di tengah
 #          "penuh"   rakaman skrin ambil satu skrin, tanpa muka
 #          "mesej"   gambar mesej atau komen atas rakaman muka yang dikaburkan
+#          "dekat"   kamera zoom ke skrin phone yang dipegang dalam rakaman, dan luruskan skrin tu. Tiada gambar tambahan
 #   gambar  foto atau klip
 #   potong  (dari, ke) saat dalam klip. Klip dilajukan atau diperlahankan ikut panjang bukti
 #   dari, ke   (x, y, lebar) kawasan yang ditunjuk, dalam piksel gambar asal. Kamera bergerak dari kawasan pertama ke kawasan kedua. None = satu gambar
 #   label   tulisan kuning kecil di atas
 #   garis   untuk "mesej": [(x0, y, x1, saat), ...] garisan bawah ayat penting, piksel gambar asal
+#   acuan   untuk "dekat": (saat, x, y, lebar, tinggi, sudut) skrin phone dalam rakaman pada satu saat yang jelas. x, y ialah titik yang nak ditonjolkan
+#   tuju, lebar   untuk "dekat": titik tu duduk di mana dalam video, dan lebar skrin phone lepas zoom. lepas, lama: bila zoom mula dan berapa saat
+#   malap   untuk "dekat" (pilihan): bawah paras y ni skrin dimalapkan, untuk tutup bahagian yang tak perlu
 BUKTI = [
  dict(jenis="split", mula=2,   tamat=6,   gambar="bahan/jadual.png", dari=(0, 0, 900), ke=(700, 0, 900), label="CONTOH BUKTI"),
  dict(jenis="mesej", mula=8,   tamat=10.5, gambar="bahan/mesej.png", label="MESEJ CUSTOMER", garis=[(60, 128, 478, .5)]),
