@@ -39,6 +39,9 @@ BUKTI = [
 # KAPSYEN: (mula, ayat). 1 hingga 3 perkataan, ikut masa disebut. Kosong = guna transkrip
 KAPSYEN = [(0, "MUKA ANDA DULU"), (2, "PANEL TURUN"), (3.5, "MUKA TURUN SEKALI"), (6, "MUKA PENUH SEMULA"), (8, "BUKTI SEBENAR"), (10.5, "BARU AJAK")]
 
+# TRANSITION CAHAYA API (light leak): (saat potongan, panjang). Sekali sahaja, contohnya antara hook dan isi. Kosong = tiada
+CAHAYA = []
+
 # HUJUNG VIDEO
 BUTANG = "Klik link di bawah"
 BUTANG_MULA = 12

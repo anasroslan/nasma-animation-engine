@@ -1,7 +1,7 @@
 # Split Slide + Proof Card + Word Caption. go(n) lukis satu bingkai. Jangan ubah.
 import hashlib, pathlib, subprocess
 import cv2, numpy as np
-import dekat, dengar, tulis
+import cahaya, dekat, dengar, tulis
 W, H, FPS = 1080, 1920, 30      # FPS ditukar jadi 60 bila rakaman muka 60 fps
 SINI = pathlib.Path(__file__).parent; KERJA = SINI/"_kerja"; ATAS = 140
 FOTO = (".jpg", ".jpeg", ".png", ".webp")
@@ -92,6 +92,9 @@ class Filem:
                     if q > m0: cv2.rectangle(o, (int(x0*g), int(y*g)), (int((x0+(x1-x0)*keluar((q-m0)/.3))*g), int(y*g)+7), bgr(t.WARNA), -1)
                 k = (.94+.06*keluar(q/.2))*(1+.03*(n-b["a"])/(b["z"]-b["a"])); tampal(f, np.dstack([o, m]), 540, 860, k, min(1, q/.1+.3))
                 if lab is not None: tampal(f, lab, 540, 860-h/2*k-52, 1.15, al)
+        for q, lama in getattr(t, "CAHAYA", []):
+            u = .5+(n+.5-round(q*FPS))/(lama*FPS)
+            if 0 < u < 1: f = cahaya.bakar(f, u)
         c = T-t.BUTANG_MULA
         if c >= 0: e = keluar(c/.25); tampal(f, s.O["butang"], 540, t.KAPSYEN_Y, (.9+.1*e)*(1+.018*np.sin((c-.2)*7)*(c > .2)), e)
         else:
