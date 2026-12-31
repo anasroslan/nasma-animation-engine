@@ -46,6 +46,10 @@ TINGGI = 1920
 MUKA_Y = [(0, 0)]                   # hanya untuk 1350: (saat, y) paras atas rakaman yang nampak, supaya muka atau phone sentiasa dalam bingkai. Bergerak perlahan antara dua titik
 # Untuk 1350, permulaan yang elok: PANEL 580, KAPSYEN_Y 1205, SAIZ_KAPSYEN 60
 
+# ZOOM MUKA: (mula, tamat, saiz mula, saiz akhir). 1 = saiz asal. Contoh hook: zoom in perlahan sampai perkataan penting, kemudian zoom out pada ayat baru.
+# Duduk tepat pada potongan video, 1.12 paling besar, satu gerakan setiap ayat. Jangan bertindih dengan bukti jenis dekat. Kosong = engine zoom sikit sendiri bila muka penuh lama
+ZUM = []            # contoh: [(0, 3.5, 1, 1.1), (3.5, 7, 1.1, 1)]
+
 # TRANSITION CAHAYA API (light leak): (saat potongan, panjang). Sekali sahaja, contohnya antara hook dan isi. Kosong = tiada
 CAHAYA = [(2, .45)]
 

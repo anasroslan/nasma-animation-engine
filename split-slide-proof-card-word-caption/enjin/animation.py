@@ -61,21 +61,29 @@ class Filem:
     def muka(s, n):
         if s.muka_: return s.muka_.ambil(n)
         f = np.empty((H, W, 3), np.uint8); f[:] = np.linspace((214, 205, 190), (150, 140, 120), H)[:, None]; cv2.ellipse(f, (540, 1920), (470, 840), 0, 180, 360, (96, 84, 70), -1, cv2.LINE_AA); cv2.circle(f, (540, 850), 230, (120, 106, 90), -1, cv2.LINE_AA); return f
+    def zum(s, f, n):
+        """Kamera zoom muka ikut ZUM: (mula, tamat, saiz mula, saiz akhir)."""
+        k = next((a+(b-a)*io((n/FPS-m)/(z-m)) for m, z, a, b in getattr(s.t, "ZUM", []) if m <= n/FPS+1e-6 < z), 1)
+        return f if k == 1 else cv2.warpAffine(f, np.float32([[k, 0, 540*(1-k)], [0, k, 760*(1-k)]]), (W, 1920), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     def y(s, n): return float(np.interp(n/FPS, [a for a, _ in s.J], [b for _, b in s.J])) if s.H < H else 0
     def tetingkap(s, f, y):
         """Bahagian rakaman yang nampak bila video lebih pendek daripada 9:16."""
         return f if s.H == H else cv2.warpAffine(f, np.float32([[1, 0, 0], [0, 1, -y]]), (W, s.H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    def kabur(s, n, Y):
+        """Rakaman muka yang dikaburkan, latar untuk mesej, gambar dan video bukti."""
+        return (cv2.resize(cv2.GaussianBlur(cv2.resize(s.tetingkap(s.muka(n), Y), (135, s.H//8), interpolation=cv2.INTER_AREA), (0, 0), 7), (W, s.H), interpolation=cv2.INTER_CUBIC)*.55).astype(np.uint8)
     def isi(s, b, n, w, h):
         """Kawasan gambar atau klip yang ditunjuk, kamera bergerak perlahan dari `dari` ke `ke`."""
         u = (n-b["a"])/max(1, b["z"]-b["a"]-1); m = b["foto"]
         if m is None: d, k = b.get("potong") or (0, b["klip"].n/FPS); m = b["klip"].ambil(round((d+(k-d)*u)*FPS))
-        ih, iw = b["ig"]; muat = max(iw, ih*w/h) if b["jenis"] == "split" and not b.get("dari") else iw; A = b.get("dari") or ((iw-muat)/2, (ih-muat*h/w)/2, muat); Z = b.get("ke") or (A[0]+A[2]*.02, A[1]+A[2]*.02*h/w, A[2]*.96); e = io((u-.1)/.8); x, y, v = (p+(q-p)*e for p, q in zip(A, Z)); g = w/v
+        ih, iw = b["ig"]; muat = max(iw, ih*w/h) if b["jenis"] == "split" and not b.get("dari") else iw; A = b.get("dari") or ((iw-muat)/2, (ih-muat*h/w)/2, muat); Z = b.get("ke") or (A[0]+A[2]*.02, A[1]+A[2]*.02*h/w, A[2]*.96); e = io((u-.1)/.8); x, y, v = (p+(q-p)*e for p, q in zip(A, Z)); g = w/v; s.ada = max(0, round(-y*g)), min(h, round((ih-y)*g))
         return cv2.warpAffine(m, np.float32([[g, 0, -x*g], [0, g, -y*g]]), (w, h), flags=cv2.INTER_AREA if g < .6 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=bgr(s.t.WARNA_PANEL))
     def go(s, n):
         t = s.t; T = n/FPS; H, Y = s.H, s.y(n); ATAS = 140 if H == 1920 else 92; i, b = next(((i, b) for i, b in enumerate(s.B) if b["a"] <= n < b["z"]), (0, None)); lab = s.O.get(f"p{i}") if b else None
         if not b:
             f = s.muka(n); a = max([x["z"] for x in s.B if x["z"] <= n], default=None); z = min([x["a"] for x in s.B if x["a"] > n], default=s.N)
-            if a is not None and z < s.N and z-a >= 3*FPS: k = 1+.06*io((n-a)/(z-a)); f = cv2.warpAffine(f, np.float32([[k, 0, 540*(1-k)], [0, k, 760*(1-k)]]), (W, 1920), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            if getattr(t, "ZUM", []): f = s.zum(f, n)
+            elif a is not None and z < s.N and z-a >= 3*FPS: k = 1+.06*io((n-a)/(z-a)); f = cv2.warpAffine(f, np.float32([[k, 0, 540*(1-k)], [0, k, 760*(1-k)]]), (W, 1920), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
             f = s.tetingkap(f, Y)
         else:
             q = (n-b["a"])/FPS; al = keluar((q-.08)/.15)
@@ -85,15 +93,16 @@ class Filem:
                 if b.get("malap"): y = b["malap"]; f = (f*(1-.93*e*np.clip((np.arange(H)-y)/70, 0, 1))[:, None, None]).astype(np.uint8)
             elif b["jenis"] == "split":      # panel dan muka turun sekali, naik balik sebelum potongan
                 A, Z = next(v for v in s.S if v[0] <= n < v[1]); e = min(io((n-A+1)/(FPS/2)), io((Z-n)/(FPS*.4))); P = t.PANEL
-                f = cv2.warpAffine(s.muka(n), np.float32([[1, 0, 0], [0, 1, s.turun*e-Y*(1-e)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                f = cv2.warpAffine(s.zum(s.muka(n), n), np.float32([[1, 0, 0], [0, 1, s.turun*e-Y*(1-e)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
                 p = np.empty((P, W, 3), np.uint8); p[:] = bgr(t.WARNA_PANEL); y = ATAS if lab is not None else 0; p[y:] = s.isi(b, n, W, P-y)
                 if lab is not None: tampal(p, lab, 540, 78 if H == 1920 else 47, 1, al)
                 h = int(round(P*e)); f[:h] = p[P-h:]; f[max(0, h-3):h+3] = bgr(t.WARNA)
             elif b["jenis"] == "penuh":
-                f = np.empty((H, W, 3), np.uint8); f[:] = bgr(t.WARNA_PANEL); A, Z = (330, 1500) if H == 1920 else (170, 1130); f[A:Z] = s.isi(b, n, W, Z-A)
-                if lab is not None: tampal(f, lab, 540, A-95 if H == 1920 else A-78, 1.2, al)
+                f = s.kabur(n, Y); o = s.isi(b, n, 1000, 1170 if H == 1920 else 960); o = o[s.ada[0]:s.ada[1]]; h, w = o.shape[:2]; cy = 860 if H == 1920 else 620; m = np.zeros((h, w), np.uint8); R = 28; cv2.rectangle(m, (R, 0), (w-R-1, h), 255, -1); cv2.rectangle(m, (0, R), (w, h-R-1), 255, -1); [cv2.circle(m, c, R, 255, -1, cv2.LINE_AA) for c in ((R, R), (w-R-1, R), (R, h-R-1), (w-R-1, h-R-1))]
+                tampal(f, np.dstack([o, m]), 540, cy, 1, min(1, q/.1+.3))
+                if lab is not None: tampal(f, lab, 540, cy-h/2-52, 1.15, al)
             else:
-                f = (cv2.resize(cv2.GaussianBlur(cv2.resize(s.tetingkap(s.muka(n), Y), (135, H//8), interpolation=cv2.INTER_AREA), (0, 0), 7), (W, H), interpolation=cv2.INTER_CUBIC)*.55).astype(np.uint8)
+                f = s.kabur(n, Y)
                 o = b["foto"]; g = min(980/o.shape[1], (1000 if H == 1920 else 800)/o.shape[0]); cy = 860 if H == 1920 else 620; o = cv2.resize(o, None, fx=g, fy=g, interpolation=cv2.INTER_CUBIC if g > 1 else cv2.INTER_AREA); h, w = o.shape[:2]; m = np.zeros((h, w), np.uint8); R = 28; cv2.rectangle(m, (R, 0), (w-R-1, h), 255, -1); cv2.rectangle(m, (0, R), (w, h-R-1), 255, -1); [cv2.circle(m, c, R, 255, -1, cv2.LINE_AA) for c in ((R, R), (w-R-1, R), (R, h-R-1), (w-R-1, h-R-1))]
                 for x0, y, x1, m0 in b.get("garis", []):
                     if q > m0: cv2.rectangle(o, (int(x0*g), int(y*g)), (int((x0+(x1-x0)*keluar((q-m0)/.3))*g), int(y*g)+7), bgr(t.WARNA), -1)
