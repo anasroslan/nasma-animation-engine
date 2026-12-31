@@ -1,0 +1,40 @@
+# SEMUA yang boleh ditukar ada dalam fail ni. Untuk video anda: salin jadi tetapan_saya.py dan ubah salinan tu.
+# Fail lain dalam folder enjin jangan diubah. Masa dalam saat. Laluan fail dikira dari folder enjin.
+
+NAMA = "contoh"                     # nama video dalam folder hasil
+VIDEO = None                        # video muka yang dah dipotong: "../produk-saya/muka.mp4". None = latar kosong untuk contoh
+PANJANG = 14                        # hanya untuk contoh tanpa VIDEO
+
+# SUARA: suara asal sahaja, tiada satu pun ayat dibuang
+LEMBUT = 0                          # 0 asal, 1 lembut, 2 lagi lembut. Untuk suara yang bingit
+KETUK = 1                           # bunyi ketuk kecil bila bukti keluar. 0 = tiada
+
+# WARNA DAN TULISAN
+WARNA = "#FFC81E"                   # label, garisan dan butang
+WARNA_PANEL = "#181818"
+FONT = "Outfit"                     # nama font di Google Fonts, berat 800
+SAIZ_KAPSYEN = 84
+KAPSYEN_Y = 1640                    # titik tengah kapsyen, bingkai 1080 x 1920
+PANEL = 960                         # tinggi panel bukti
+MUKA_ATAS = 540                     # paras atas kepala dalam rakaman, piksel. Muka turun sampai kepala duduk betul-betul bawah panel
+
+# BUKTI, ikut turutan masa. mula dan tamat elok kena tepat pada potongan video (python enjin/buat.py dengar senaraikan)
+#   jenis  "split"   panel turun dari atas, muka turun sekali ke bawah. Dua split yang bersambung tak naik semula di tengah
+#          "penuh"   rakaman skrin ambil satu skrin, tanpa muka
+#          "mesej"   gambar mesej atau komen atas rakaman muka yang dikaburkan
+#   gambar  foto atau klip
+#   potong  (dari, ke) saat dalam klip. Klip dilajukan atau diperlahankan ikut panjang bukti
+#   dari, ke   (x, y, lebar) kawasan yang ditunjuk, dalam piksel gambar asal. Kamera bergerak dari kawasan pertama ke kawasan kedua. None = satu gambar
+#   label   tulisan kuning kecil di atas
+#   garis   untuk "mesej": [(x0, y, x1, saat), ...] garisan bawah ayat penting, piksel gambar asal
+BUKTI = [
+ dict(jenis="split", mula=2,   tamat=6,   gambar="bahan/jadual.png", dari=(0, 0, 900), ke=(700, 0, 900), label="CONTOH BUKTI"),
+ dict(jenis="mesej", mula=8,   tamat=10.5, gambar="bahan/mesej.png", label="MESEJ CUSTOMER", garis=[(60, 128, 478, .5)]),
+]
+
+# KAPSYEN: (mula, ayat). 1 hingga 3 perkataan, ikut masa disebut. Kosong = guna transkrip
+KAPSYEN = [(0, "MUKA ANDA DULU"), (2, "PANEL TURUN"), (3.5, "MUKA TURUN SEKALI"), (6, "MUKA PENUH SEMULA"), (8, "BUKTI SEBENAR"), (10.5, "BARU AJAK")]
+
+# HUJUNG VIDEO
+BUTANG = "Klik link di bawah"
+BUTANG_MULA = 12

@@ -19,6 +19,7 @@ Engine animation untuk buat video produk anda dengan Claude Code. Setiap folder 
 | [![Split Screen + Wipe Slider + Fabric Text](split-screen-wipe-slider-fabric-text/gambar.jpg)<br>**Split Screen + Wipe Slider + Fabric Text**](split-screen-wipe-slider-fabric-text) | Tudung, baju, cadar, sabun baju, cat, pencuci, servis cuci, ubah suai rumah |
 | [![3D Phone Scroll + Bubble Morph + Page Assemble](phone-scroll-bubble-morph-page-assemble/gambar.jpg)<br>**3D Phone Scroll + Bubble Morph + Page Assemble**](phone-scroll-bubble-morph-page-assemble) | Kelas online, sales page, website, app, sistem tempahan, kedai online, e-book, template |
 | [![Plan Rise + Build-Up + Roof Lift](plan-rise-build-up-roof-lift/gambar.jpg)<br>**Plan Rise + Build-Up + Roof Lift**](plan-rise-build-up-roof-lift) | Kontraktor, pemaju, arkitek, ejen hartanah, renovation, homestay, chalet, kedai |
+| [![Split Slide + Proof Card + Word Caption](split-slide-proof-card-word-caption/gambar.jpg)<br>**Split Slide + Proof Card + Word Caption**](split-slide-proof-card-word-caption) | Video muka sendiri: iklan, tips, tutorial, servis, kelas, ejen, produk yang perlukan bukti |
 
 ## Cara ambil satu animation
 
