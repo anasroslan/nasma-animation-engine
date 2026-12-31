@@ -39,6 +39,11 @@ BUKTI = [
 # KAPSYEN: (mula, ayat). 1 hingga 3 perkataan, ikut masa disebut. Kosong = guna transkrip
 KAPSYEN = [(0, "MUKA ANDA DULU"), (2, "PANEL TURUN"), (3.5, "MUKA TURUN SEKALI"), (6, "MUKA PENUH SEMULA"), (8, "BUKTI SEBENAR"), (10.5, "BARU AJAK")]
 
+# SAIZ LAIN. 1920 = 9:16 (Story, Reels). 1350 = 4:5 (feed). Jangan potong dari video 9:16 yang dah siap: render semula dengan susunan sendiri
+TINGGI = 1920
+MUKA_Y = [(0, 0)]                   # hanya untuk 1350: (saat, y) paras atas rakaman yang nampak, supaya muka atau phone sentiasa dalam bingkai. Bergerak perlahan antara dua titik
+# Untuk 1350, permulaan yang elok: PANEL 580, KAPSYEN_Y 1265, SAIZ_KAPSYEN 76
+
 # TRANSITION CAHAYA API (light leak): (saat potongan, panjang). Sekali sahaja, contohnya antara hook dan isi. Kosong = tiada
 CAHAYA = []
 

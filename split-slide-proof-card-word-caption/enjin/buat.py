@@ -30,12 +30,12 @@ import animation
 from animation import Filem, W, H
 if arah == "semak":
     f = Filem(t, K); n = sorted({min(f.N-1, max(0, x)) for b in f.B for x in (b["a"]-1, b["a"]+animation.FPS//4, (b["a"]+b["z"])//2, b["z"]-5, b["z"])}|{0, f.N-5}); d = KERJA/f"semak-{t.NAMA}"; d.mkdir(exist_ok=True); [x.unlink() for x in d.glob("*.jpg")]; o = []
-    for x in n: g = f.go(x); cv2.imwrite(str(d/f"saat-{x/animation.FPS:06.2f}.jpg"), g); g = cv2.resize(g, (270, 480), interpolation=cv2.INTER_AREA); cv2.putText(g, f"{x/animation.FPS:.2f}", (8, 24), 0, .7, (0, 0, 255), 2); o.append(g)
+    for x in n: g = f.go(x); cv2.imwrite(str(d/f"saat-{x/animation.FPS:06.2f}.jpg"), g); g = cv2.resize(g, (270, f.H//4), interpolation=cv2.INTER_AREA); cv2.putText(g, f"{x/animation.FPS:.2f}", (8, 24), 0, .7, (0, 0, 255), 2); o.append(g)
     while len(o) % 8: o.append(o[0]*0)
     k = HASIL/f"semak-{t.NAMA}.jpg"; cv2.imwrite(str(k), np.vstack([np.hstack(o[i:i+8]) for i in range(0, len(o), 8)])); print(f"Muka turun {f.turun:.0f} px. Semak gambar:", k, "| saiz penuh dalam", d)
 elif arah == "bahagian":
     cv2.setNumThreads(2); i, m = int(sys.argv[3]), int(sys.argv[4]); f = Filem(t, K); a, z = f.N*i//m, f.N*(i+1)//m
-    e = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(animation.FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:v", "libx264", "-threads", "2", "-crf", "17", "-preset", "medium", str(KERJA/f"bahagian{i}.mp4")], stdin=subprocess.PIPE)
+    e = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{f.H}", "-r", str(animation.FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:v", "libx264", "-threads", "2", "-crf", "17", "-preset", "medium", str(KERJA/f"bahagian{i}.mp4")], stdin=subprocess.PIPE)
     for n in range(a, z): e.stdin.write(f.go(n).tobytes())
     e.stdin.close(); raise SystemExit(e.wait())
 elif arah == "video":
