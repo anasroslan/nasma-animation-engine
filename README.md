@@ -21,6 +21,9 @@ Engine animation untuk buat video produk anda dengan Claude Code. Setiap folder 
 | [![Plan Rise + Build-Up + Roof Lift](plan-rise-build-up-roof-lift/gambar.jpg)<br>**Plan Rise + Build-Up + Roof Lift**](plan-rise-build-up-roof-lift) | Kontraktor, pemaju, arkitek, ejen hartanah, renovation, homestay, chalet, kedai |
 | [![Split Slide + Proof Card + Word Caption](split-slide-proof-card-word-caption/gambar.jpg)<br>**Split Slide + Proof Card + Word Caption**](split-slide-proof-card-word-caption) | Video muka sendiri: iklan, tips, tutorial, servis, kelas, ejen, produk yang perlukan bukti |
 | [![Light Leak + Phone Zoom](light-leak-phone-zoom/gambar.jpg)<br>**Light Leak + Phone Zoom**](light-leak-phone-zoom) | Video muka sendiri yang tunjuk skrin phone: app, website, kedai online, order masuk, chat customer |
+| [![Dot Morph + Unit Chart + Count-Up](dot-morph-unit-chart-count-up/gambar.jpg)<br>**Dot Morph + Unit Chart + Count-Up**](dot-morph-unit-chart-count-up) | Kos produk, harga, bajet, gaji, yuran, kewangan, laporan, hasil kaji selidik, pendidikan |
+| [![Ransom Letters + Paper Layers + Product Stack](ransom-letters-paper-layers-product-stack/gambar.jpg)<br>**Ransom Letters + Paper Layers + Product Stack**](ransom-letters-paper-layers-product-stack) | Bisnes keluarga, kafe, handmade, homestay, sejarah kedai, ulang tahun, sebelum dan sekarang |
+| [![Tap Follow + Card Expand + Swipe Confirm](tap-follow-card-expand-swipe-confirm/gambar.jpg)<br>**Tap Follow + Card Expand + Swipe Confirm**](tap-follow-card-expand-swipe-confirm) | App, sistem order, tempahan, website, kedai online, booking homestay, daftar kelas |
 
 ## Cara ambil satu animation
 
