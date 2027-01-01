@@ -19,6 +19,7 @@ Tak sempat isi? Letak bahan sahaja. Claude scan bahan anda dan tanya apa yang ta
 - Storyboard (paste sini kalau dah ada):
 
 ## Animation
+- Masalah atau titik perubahan dalam cerita (contoh: cuba pakai mesin, rasa dah lain):
 - Tahun atau nama setiap babak (paling banyak 10 huruf):
 - Ayat pendek setiap babak (paling banyak 34 huruf):
 - Ayat ajakan: Klik link di bawah

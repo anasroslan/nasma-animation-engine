@@ -24,6 +24,8 @@ Folder ni ada satu animation: **Tap Follow + Card Expand + Swipe Confirm**. Kame
    Gambar yang masih ada latar kosong: `python enjin/buat.py potong produk-saya/produk.jpg`, kemudian tengok tepi potongan tu dalam saiz penuh.
 5. Kalau ada suara, jalankan `python enjin/buat.py ayat produk-saya/suara.wav`. `mula`, `tumpu` dan kapsyen mesti ikut masa ayat tu. Kalau belum ada suara, guna `SUARA = None`.
 6. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dalam saiz penuh dan betulkan sendiri dulu:
+   - Cerita sampai: masalah sebelum guna app, cara guna, kemudian hasil dia. Orang yang tengok kali pertama mesti faham.
+   - Masa dan nombor masuk akal: jam dalam `giliran`, `tunggu` dan `meja` ikut turutan, dan bilangan orang sama dengan beza nombor giliran.
    - Langkah dalam video sama dengan langkah sebenar app. Jangan tunjuk fungsi yang tak wujud.
    - Jari tepat atas butang, pilihan dan tombol seret masa ditekan.
    - Nama dan harga tak terpotong.
@@ -35,5 +37,5 @@ Folder ni ada satu animation: **Tap Follow + Card Expand + Swipe Confirm**. Kame
 ## Ingat
 - Kalau app tiada pilihan saiz, guna `PILIHAN = []`.
 - Skrin ni dibina semula ikut app pengguna, bukan rakaman. Beritahu pengguna perkara tu.
-- Turutan babak tetap. Yang boleh diubah ialah masa setiap babak.
+- Turutan babak phone tetap. `giliran`, `tunggu` dan `meja` boleh dibuang kalau cerita tak perlukan.
 - Perlu internet masa render, untuk font.

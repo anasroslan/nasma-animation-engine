@@ -18,6 +18,7 @@ Tak sempat isi? Letak bahan sahaja. Claude scan bahan anda dan tanya apa yang ta
 - Storyboard (paste sini kalau dah ada):
 
 ## Animation
+- Masalah yang orang selalu buat dengan nombor ni:
 - Jumlah penuh (contoh: RM1, RM4,500, 200 orang):
 - Pecahan dia, nama dan nombor sebenar:
 - Pecahan yang paling penting:
@@ -26,6 +27,8 @@ Tak sempat isi? Letak bahan sahaja. Claude scan bahan anda dan tanya apa yang ta
 
 ## Bahan dalam `produk-saya`
 - Nombor sebenar: taip di atas, atau letak gambar resit, jadual atau fail Excel
+- Gambar produk, latar lutsinar (pilihan)
+- Screenshot atau fail benda yang ditawarkan di hujung: template, app, borang (pilihan)
 - Storyboard: `storyboard.txt`, atau paste di atas
 - Suara: `suara.wav` atau `suara.mp3` (pilihan)
 - Logo: `logo.png`, latar lutsinar (pilihan)

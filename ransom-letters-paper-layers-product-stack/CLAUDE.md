@@ -24,6 +24,8 @@ Folder ni ada satu animation: **Ransom Letters + Paper Layers + Product Stack**.
    Gambar yang masih ada latar kosong: `python enjin/buat.py potong produk-saya/produk.jpg`, kemudian tengok tepi potongan tu dalam saiz penuh.
 5. Kalau ada suara, jalankan `python enjin/buat.py ayat produk-saya/suara.wav`. `mula`, `tumpu` dan kapsyen mesti ikut masa ayat tu. Kalau belum ada suara, guna `SUARA = None`.
 6. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dalam saiz penuh dan betulkan sendiri dulu:
+   - Cerita sampai: mula, masalah, apa yang berubah, sekarang. Orang yang tengok kali pertama mesti faham.
+   - Setiap benda masuk masa dia disebut: `masuk` dan `keluar` ikut suara.
    - Huruf dan ayat boleh dibaca penuh sebelum babak bertukar.
    - Tepi potongan gambar kemas, tiada sisa latar.
    - Gambar tak menutup huruf di atas atau kertas nota di bawah. Laraskan `lebar` dan `naik`.
@@ -36,5 +38,6 @@ Folder ni ada satu animation: **Ransom Letters + Paper Layers + Product Stack**.
 ## Ingat
 - Gerakan patah-patah memang disengajakan, sebab dia ikut gaya stop motion. Nak licin sikit, naikkan `RENTAK`.
 - Ada dua gambar sahaja pun boleh: gambar yang sama boleh masuk dua babak.
+- `bebas` ialah babak paling fleksibel: letak apa-apa gambar, nota dan tangan dalam `benda`. `koyak` dan `pudar` sesuai untuk babak masalah dan babak patah balik.
 - Jenis babak boleh diulang dan bilangan babak bebas.
 - Perlu internet masa render, untuk font.

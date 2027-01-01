@@ -18,6 +18,7 @@ Tak sempat isi? Letak bahan sahaja. Claude scan bahan anda dan tanya apa yang ta
 - Storyboard (paste sini kalau dah ada):
 
 ## Animation
+- Masalah orang sebelum guna app ni (contoh: beratur, tunggu lama):
 - Nama app atau bisnes di atas skrin:
 - 2 atau 3 pilihan dalam senarai, dengan harga:
 - Pilihan yang ditekan:
