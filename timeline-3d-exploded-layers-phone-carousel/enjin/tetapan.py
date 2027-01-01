@@ -24,7 +24,7 @@ GRAFIK = [f"bahan/gambar-{i}.jpg" for i in (1, 3, 4, 5, 7)]    # gambar atau kli
 BABAK = [
  # muka: rakaman penuh. bingkai=True: garisan cahaya di tepi. gaya="tiga": tiga baris, baris tengah paling besar
  dict(jenis="muka", mula=0, bingkai=True, gaya="tiga", ayat=[(3.2, [("Video ni", .2), "/", ("100%", .6, 1), "/", ("AI yang edit.", 1.1)])]),
- # potong: timeline 3D. buang: saat bahagian silap mula tercabut. rapat: saat ruang senyap mula ditutup. susun: saat klip disusun semula
+ # potong: timeline 3D. buang: saat bahagian silap mula tercabut. rapat: saat silent gap mula ditutup. susun: saat klip disusun semula
  #   jam: panjang video dalam saat (rakaman asal, lepas buang silap, lepas rapat)
  dict(jenis="potong", mula=3.2, buang=5.7, rapat=9.8, susun=13.8, jam=(95, 78, 52),
       ayat=[(5.3, [("Saya bagi", 3.5), "/", ("rakaman asal je.", 3.9, 1)]), (9.6, [("Mana yang silap,", 5.5), "/", ("dia buang.", 7.2, 1)]), (13.6, [("Yang senyap lama", 9.9), "/", ("pun dia potong.", 11.4, 1)]), (16, [("Lepas tu dia", 13.8), "/", ("susun sendiri.", 14.3, 1)])]),

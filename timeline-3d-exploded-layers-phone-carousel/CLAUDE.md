@@ -19,14 +19,14 @@ Folder ni ada satu animation: **3D Timeline + Exploded Layers + Phone Carousel**
    - Gambar untuk penutup: cover, kotak, poster atau skrin.
    - Warna jenama, dari logo.
    Tulis senarai padanan tu, kemudian terus buat. Kalau ada yang tak dapat dikenal pasti, tanya semuanya sekali gus dalam satu mesej. Jangan teka.
-3. Video muka belum dipotong? Ukur dulu panjang asal, panjang lepas buang yang tersasul, dan panjang lepas buang ruang senyap. Tiga nombor tu untuk `jam`. Lepas tu tawarkan untuk potong: buang bahagian dia berhenti, berfikir, tersangkut dan berulang. Ayat mesti habis, dan senaraikan apa yang dibuang. Kalau video tu dah dipotong oleh pengguna, jangan potong atau ubah suara dia.
+3. Video muka belum dipotong? Ukur dulu panjang asal, panjang lepas buang yang tersasul, dan panjang lepas buang silent gap. Tiga nombor tu untuk `jam`. Lepas tu tawarkan untuk potong: buang bahagian dia berhenti, berfikir, tersangkut dan berulang. Ayat mesti habis, dan senaraikan apa yang dibuang. Kalau video tu dah dipotong oleh pengguna, jangan potong atau ubah suara dia.
 4. Salin `enjin/tetapan.py` jadi `enjin/tetapan_saya.py`. Ubah salinan tu sahaja. Isi `NAMA`, `VIDEO`, `PANJANG` dan `BAHASA`, kemudian jalankan `python enjin/buat.py dengar tetapan_saya`. Kau dapat masa setiap perkataan.
 5. Storyboard: ikut storyboard pengguna. Kalau belum ada, tulis sendiri dari ayat yang dia sebut: ayat, babak jenis apa, dan apa yang keluar.
 6. Isi `BABAK`, `PETAK`, `GRAFIK`, `TINGGI` dan `WARNA` dalam `tetapan_saya.py`. Masa setiap perkataan ikut hasil `dengar`. Babak `potong` perlukan sekurang-kurangnya 8 saat. Babak lain boleh dibuang atau ditukar tempat.
 7. Jalankan `python enjin/buat.py semak tetapan_saya`. Tengok gambar semak dalam saiz penuh dan betulkan sendiri dulu:
    - Ayat atas skrin hanya apa yang dia sebut, keluar masa dia disebut, dan betul ejaannya.
    - Muka, mulut dan mata tak tertutup.
-   - Bahagian merah tercabut masa dia sebut buang, dan ruang senyap tertutup masa dia sebut potong.
+   - Bahagian merah tercabut masa dia sebut buang, dan silent gap tertutup masa dia sebut potong.
    - `jam`: panjang asal, lepas buang silap dan lepas rapat ikut rakaman sebenar.
    - Masa dulu dan sekarang sama dengan fakta pengguna. Jangan reka.
    - Kerja dalam babak `ejen` memang dibuat, dan ditanda masa kerja tu disebut.

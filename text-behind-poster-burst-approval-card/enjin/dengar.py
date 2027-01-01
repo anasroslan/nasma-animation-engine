@@ -23,7 +23,7 @@ def kata(f, simpan, bahasa="ms"):
         if k[i][2][:1] == "-": k[i-1][1] = k[i][1]; k[i-1][2] += k.pop(i)[2]
     simpan.write_text(json.dumps(k, ensure_ascii=False), encoding="utf-8"); return k
 def kapsyen(k):
-    """Satu hingga tiga perkataan setiap kapsyen, putus pada koma, titik atau ruang senyap."""
+    """Satu hingga tiga perkataan setiap kapsyen, putus pada koma, titik atau silent gap."""
     o, b = [], []
     for i, (a, z, w) in enumerate(k):
         b.append((a, w)); depan = i+1 < len(k) and k[i+1][2].lower() in ("yang", "dan", "untuk", "dengan", "malah", "jadi", "tapi", "supaya", "sebab", "kalau", "bila", "sampai"); habis = (depan and len(b) > 1) or i+1 == len(k) or w[-1:] in ",.?!" or k[i+1][0]-z > .25

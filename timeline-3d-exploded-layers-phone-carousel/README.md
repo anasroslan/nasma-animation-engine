@@ -2,7 +2,7 @@
 
 ![3D Timeline + Exploded Layers + Phone Carousel](gambar.jpg)
 
-**3D Timeline:** rakaman anda jadi jalur filem 3D. Bahagian silap tercabut, ruang senyap tertutup, klip tersusun sendiri.<br>
+**3D Timeline:** rakaman anda jadi jalur filem 3D. Bahagian silap tercabut, silent gap tertutup, klip tersusun sendiri.<br>
 **Exploded Layers:** video terpisah jadi lapisan kaca, kemudian kamera masuk ke dalam.<br>
 **Phone Carousel:** hasil siap berpusing dalam skrin phone.
 
