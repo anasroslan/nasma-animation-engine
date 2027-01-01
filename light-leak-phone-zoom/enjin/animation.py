@@ -39,6 +39,7 @@ class Filem:
         if t.VIDEO:
             v = (SINI/t.VIDEO).resolve(); s.muka_ = Klip(salin(v, f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", "muka")); s.saat = s.muka_.n/FPS
         s.N = round(s.saat*FPS); d = tulis.buat(t, K); s.O = {x.stem: cv2.imread(str(x), -1) for x in d.glob("*.png")}; s.B = []
+        if getattr(t, "KOMEN", None): s.O["komen"] = tulis.komen(SINI/t.KOMEN["gambar"], t.KOMEN.get("kawasan"), t.KOMEN.get("lebar", 500))
         D = dengar.beza(v, FPS) if t.VIDEO else None
         def tepat(q):      # bukti masuk tepat pada bingkai potongan rakaman, tak terkeluar satu dua bingkai
             n = round(q*FPS)
@@ -71,6 +72,19 @@ class Filem:
         """Kamera zoom muka ikut ZUM: (mula, tamat, saiz mula, saiz akhir)."""
         k = next((a+(b-a)*io((n/FPS-m)/(z-m)) for m, z, a, b in getattr(s.t, "ZUM", []) if m <= n/FPS+1e-6 < z), 1)
         return f if k == 1 else cv2.warpAffine(f, np.float32([[k, 0, 540*(1-k)], [0, k, 760*(1-k)]]), (W, 1920), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    def e_(s, n):
+        """Berapa jauh panel dah turun, 0 hingga 1."""
+        v = next((v for v in s.S if v[0] <= n < v[1]), None); return min(io((n-v[0]+1)/(FPS/2)), io((v[1]-n)/(FPS*.4))) if v else 0
+    def kaca(s, m, Y, U, h):
+        """Jalur label lut sinar: latar asal sebelum split, di tempat yang sama, cuma berkaca sikit. Kepala tak masuk dalam jalur."""
+        a = int(max(0, min(Y, U-h-20))); return (cv2.GaussianBlur(m[a:a+h+20], (0, 0), 2.5)[:h]*.88+30.6).astype(np.uint8)
+    def komen_(s, n):
+        k = getattr(s.t, "KOMEN", None); return bool(k) and round(k.get("mula", 0)*FPS) <= n < round(k["tamat"]*FPS)
+    def komen(s, f, n, b):
+        """Kotak komen: ikut turun dengan muka masa split, naik balik sekali."""
+        k = s.t.KOMEN; o = s.O["komen"]; h, w = o.shape[:2]; q = n/FPS; y = k.get("y", 180); e = s.e_(n)
+        if b: y += (b.get("panel", s.t.PANEL)+22-y)*e
+        al = min(1, (q-k.get("mula", 0))/.2 if k.get("mula", 0) else 1, (k["tamat"]-q)/.2); tampal(f, o, k.get("x", 50)+w/2, y+h/2, 1, max(0, al))
     def y(s, n): return float(np.interp(n/FPS, [a for a, _ in s.J], [b for _, b in s.J])) if s.H < H else 0
     def tetingkap(s, f, y):
         """Bahagian rakaman yang nampak bila video lebih pendek daripada 9:16."""
@@ -89,7 +103,7 @@ class Filem:
         if not b:
             f = s.muka(n); a = max([x["z"] for x in s.B if x["z"] <= n], default=None); z = min([x["a"] for x in s.B if x["a"] > n], default=s.N)
             if getattr(t, "ZUM", []): f = s.zum(f, n)
-            elif a is not None and z < s.N and z-a >= 3*FPS: k = 1+.06*io((n-a)/(z-a)); f = cv2.warpAffine(f, np.float32([[k, 0, 540*(1-k)], [0, k, 760*(1-k)]]), (W, 1920), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            elif a is not None and z < s.N and z-a >= 3*FPS: u = (n-a)/(z-a); k = 1+.06*(min(io(2*u), io(2-2*u)) if any(v[0] == z for v in s.S) else io(u)); f = cv2.warpAffine(f, np.float32([[k, 0, 540*(1-k)], [0, k, 760*(1-k)]]), (W, 1920), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
             f = s.tetingkap(f, Y)
         else:
             q = (n-b["a"])/FPS; al = keluar((q-.08)/.15)
@@ -98,11 +112,15 @@ class Filem:
                 f = s.tetingkap(f, Y*(1-e))
                 if b.get("malap"): y = b["malap"]; f = (f*(1-.93*e*np.clip((np.arange(H)-y)/70, 0, 1))[:, None, None]).astype(np.uint8)
             elif b["jenis"] == "split":      # panel dan muka turun sekali, naik balik sebelum potongan
-                A, Z = next(v for v in s.S if v[0] <= n < v[1]); e = min(io((n-A+1)/(FPS/2)), io((Z-n)/(FPS*.4))); P = t.PANEL
-                f = cv2.warpAffine(s.muka(n), np.float32([[1, 0, 0], [0, 1, s.turun_(b.get("muka_atas", t.MUKA_ATAS))*e-Y*(1-e)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-                p = np.empty((P, W, 3), np.uint8); p[:] = bgr(t.WARNA_PANEL); y = ATAS if lab is not None else 0; p[y:] = s.isi(b, n, W, P-y)
-                if lab is not None: tampal(p, lab, 540, ikut(H, 78, 47), 1, al)
-                h = int(round(P*e)); f[:h] = p[P-h:]; f[max(0, h-3):h+3] = bgr(t.WARNA)
+                e = s.e_(n); P = b.get("panel", t.PANEL)
+                m = s.zum(s.muka(n), n); K = s.O.get("komen") if s.komen_(n) else None; U = b.get("muka_atas", t.MUKA_ATAS)
+                D = P+44+K.shape[0]-U if K is not None else P+40-U if H < 1920 else max(0, P+40-U)      # ada kotak komen: muka turun lagi, supaya kotak muat di atas kepala
+                f = cv2.warpAffine(m, np.float32([[1, 0, 0], [0, 1, D*e-Y*(1-e)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                p = np.empty((P, W, 3), np.uint8); p[:] = bgr(t.WARNA_PANEL if getattr(t, "JALUR", "latar") == "latar" else t.JALUR); y = ATAS if lab is not None else 0; p[y:] = s.isi(b, n, W, P-y)
+                h = int(round(P*e)); f[:h] = p[P-h:]
+                if lab is not None and getattr(t, "JALUR", "latar") == "latar" and h-P+ATAS > 0: f[:h-P+ATAS] = s.kaca(m, Y, U, ATAS)[:h-P+ATAS]
+                if lab is not None and h-P+ikut(H, 78, 47) > -30: tampal(f, lab, 540, h-P+ikut(H, 78, 47), 1, al)
+                f[max(0, h-3):h+3] = bgr(t.WARNA)
             elif b["jenis"] == "penuh":
                 f = s.kabur(n, Y); o = s.isi(b, n, 1000, ikut(H, 1170, 960)); o = o[s.ada[0]:s.ada[1]]; h, w = o.shape[:2]; cy = ikut(H, 860, 620); m = np.zeros((h, w), np.uint8); R = 28; cv2.rectangle(m, (R, 0), (w-R-1, h), 255, -1); cv2.rectangle(m, (0, R), (w, h-R-1), 255, -1); [cv2.circle(m, c, R, 255, -1, cv2.LINE_AA) for c in ((R, R), (w-R-1, R), (R, h-R-1), (w-R-1, h-R-1))]
                 tampal(f, np.dstack([o, m]), 540, cy, 1, min(1, q/.1+.3))
@@ -117,6 +135,7 @@ class Filem:
         for q, lama in getattr(t, "CAHAYA", []):
             u = .5+(n+.5-round(q*FPS))/(lama*FPS)
             if 0 < u < 1: f = cahaya.bakar(f, u)
+        if s.komen_(n) and (not b or b["jenis"] == "split"): s.komen(f, n, b)
         c = T-t.BUTANG_MULA
         if c >= 0: e = keluar(c/.25); tampal(f, s.O["butang"], 540, t.KAPSYEN_Y, (.9+.1*e)*(1+.018*np.sin((c-.2)*7)*(c > .2)), e)
         else:

@@ -22,6 +22,8 @@ Folder ni ada satu animation: **Split Slide + Proof Card + Word Caption**, untuk
 5. Storyboard: ikut storyboard pengguna. Kalau belum ada, tulis sendiri dari ayat yang dia sebut: ayat, dan bukti apa yang keluar masa ayat tu disebut. Ujian: kalau suara ditutup, orang masih faham ayat tu?
 6. Isi `tetapan_saya.py`:
    - `BUKTI`: jenis `split`, `penuh`, `mesej` atau `dekat`. Kalau pengguna pegang phone dan skrin tu memang bukti dia, guna `dekat`: kamera zoom ke skrin sebenar dalam rakaman, lebih dipercayai daripada panel. `mula` dan `tamat` duduk tepat pada potongan video.
+   - `KOMEN`: isi kalau hook dia menjawab komen orang, dan screenshot komen tu ada dalam `produk-saya`. Guna komen sebenar sahaja, jangan reka ayat atau nama akaun. Kotak tu ada sepanjang hook dan ikut turun dengan muka masa split. Nama dan gambar orang tu nampak, jadi beritahu pengguna dan tawarkan untuk kaburkan.
+   - `JALUR`: biarkan `"latar"`. Belakang label atas panel ialah latar asal rakaman yang sama macam sebelum split, cuma lut sinar.
    - `dari` dan `ke`: kawasan yang ditunjuk. Isi yang penting mesti besar dan boleh dibaca. Teks jangan terpotong di tepi.
    - `MUKA_ATAS`: ambil satu gambar dari video dan ukur paras atas kepala.
    - `KAPSYEN`: tulis sendiri ikut cadangan `dengar`, 1 hingga 3 perkataan. Betulkan perkataan yang tersalah dengar.
@@ -31,6 +33,7 @@ Folder ni ada satu animation: **Split Slide + Proof Card + Word Caption**, untuk
    - Saat pertama tunjuk muka bercakap.
    - Bukti ialah rakaman atau gambar sebenar. Jangan bina skrin tiruan, jangan taip semula mesej.
    - Tiada gambar yang keluar kurang setengah saat, dan muka tak berkelip antara dua bukti.
+   - Masa panel turun, latar di belakang label sama dengan latar sebelum split dan tak melompat. Kotak komen duduk antara panel dengan kepala, tak bertindih.
    - Muka, mulut dan mata tak tertutup oleh panel, label atau kapsyen.
    - Tiada nama customer, nombor telefon, email atau nombor akaun. Tiada benda peribadi dalam rakaman skrin.
    - Kamera dalam panel bergerak perlahan. Satu benda pada satu masa.

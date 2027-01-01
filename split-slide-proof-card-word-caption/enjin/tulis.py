@@ -20,3 +20,15 @@ def buat(t, K):
         for n, h in S.items(): g.evaluate("h=>{document.getElementById('x').innerHTML=h}", h); g.locator("#x").screenshot(path=str(d/f"{n}.png"), omit_background=True)
         b.close()
     (d/"siap").touch(); return d
+def komen(f, kawasan, lebar):
+    """Kotak komen dari screenshot sebenar. PNG lut sinar diguna terus. Screenshot biasa: potong ikut kawasan, bulatkan bucu dan tambah ekor di kiri bawah."""
+    import cv2, numpy as np
+    o = cv2.imdecode(np.fromfile(str(f), np.uint8), cv2.IMREAD_UNCHANGED)
+    if kawasan: x0, y0, x1, y1 = kawasan; o = o[y0:y1, x0:x1]
+    if o.ndim == 2: o = cv2.cvtColor(o, cv2.COLOR_GRAY2BGR)
+    g = lebar/o.shape[1]; o = cv2.resize(o, (lebar, round(o.shape[0]*g)), interpolation=cv2.INTER_AREA if g < 1 else cv2.INTER_CUBIC)
+    if o.shape[2] == 4 and not kawasan: return o
+    h, w = o.shape[:2]; t = round(w*.04); r = round(w*.03); q = 4; a = np.zeros(((h+t)*q, w*q), np.uint8); R = r*q; B, L = h*q-1, w*q-1
+    cv2.rectangle(a, (R, 0), (L-R, B), 255, -1); cv2.rectangle(a, (0, R), (L, B-R), 255, -1); [cv2.circle(a, c, R, 255, -1) for c in ((R, R), (L-R, R), (L-R, B-R))]
+    cv2.fillPoly(a, [np.int32([(0, B-R), (0, B+t*q), (round(w*.06)*q, B), (round(w*.1)*q, B), (round(w*.1)*q, B-R)])], 255); a = cv2.resize(a, (w, h+t), interpolation=cv2.INTER_AREA)
+    o = o[..., :3].copy(); c = o[h-2*r, r].copy(); o[h-r:, :r] = c; return np.dstack([np.vstack([o, np.full((t, w, 3), c, np.uint8)]), a])

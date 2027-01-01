@@ -24,6 +24,8 @@ Folder ni ada satu animation: **Light Leak + Phone Zoom**, untuk video muka peng
 6. Isi `tetapan_saya.py`:
    - `CAHAYA`: saat hook habis, panjang 0.4 hingga 0.5 saat. Sekali sahaja dalam satu video.
    - `BUKTI`: guna `dekat` untuk setiap kali phone ditunjuk. Isi `acuan` dari satu gambar yang skrin dia jelas. Seluruh skrin phone elok nampak, dan benda paling penting duduk di atas kapsyen. Jangan tambah panel untuk benda yang dah ada pada skrin tu. `mesej` untuk mesej customer. `split` dan `penuh` hanya kalau pengguna minta. `mula` dan `tamat` duduk tepat pada potongan video.
+   - `KOMEN`: isi kalau hook dia menjawab komen orang, dan screenshot komen tu ada dalam `produk-saya`. Guna komen sebenar sahaja, jangan reka ayat atau nama akaun. Kotak tu ada sepanjang hook dan ikut turun dengan muka masa split. Nama dan gambar orang tu nampak, jadi beritahu pengguna dan tawarkan untuk kaburkan.
+   - `JALUR`: biarkan `"latar"`. Belakang label atas panel ialah latar asal rakaman yang sama macam sebelum split, cuma lut sinar.
    - `dari` dan `ke`: kawasan yang ditunjuk. Isi yang penting mesti besar dan boleh dibaca. Teks jangan terpotong di tepi.
    - `MUKA_ATAS`: ambil satu gambar dari video dan ukur paras atas kepala.
    - `KAPSYEN`: tulis sendiri ikut cadangan `dengar`, 1 hingga 3 perkataan. Betulkan perkataan yang tersalah dengar.
@@ -35,6 +37,7 @@ Folder ni ada satu animation: **Light Leak + Phone Zoom**, untuk video muka peng
    - Kapsyen hanya apa yang dia sebut. Jangan tambah tajuk atau ayat sendiri.
    - Bukti ialah rakaman atau gambar sebenar. Jangan bina skrin tiruan, jangan taip semula mesej.
    - Tiada gambar yang keluar kurang setengah saat, dan muka tak berkelip antara dua bukti.
+   - Masa panel turun, latar di belakang label sama dengan latar sebelum split dan tak melompat. Kotak komen duduk antara panel dengan kepala, tak bertindih.
    - Muka, mulut dan mata tak tertutup oleh panel, label atau kapsyen.
    - Tiada nama customer, nombor telefon, email atau nombor akaun. Tiada benda peribadi dalam rakaman skrin.
    - Kamera dalam panel bergerak perlahan. Satu benda pada satu masa.

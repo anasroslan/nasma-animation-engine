@@ -7,7 +7,7 @@ arah = sys.argv[1] if len(sys.argv) > 1 else "semak"; nm = (sys.argv[2] if len(s
 import dengar
 BHS = getattr(t, "BAHASA", "ms")
 HASIL = SINI.parent/"hasil"; KERJA = SINI/"_kerja"; HASIL.mkdir(exist_ok=True); KERJA.mkdir(exist_ok=True); V = (SINI/t.VIDEO).resolve() if t.VIDEO else None
-s = [f"Fail tak jumpa: {x}" for x in [t.VIDEO, *(b.get("gambar") for b in t.BUKTI)] if x and not (SINI/x).exists()]
+s = [f"Fail tak jumpa: {x}" for x in [t.VIDEO, (getattr(t, "KOMEN", None) or {}).get("gambar"), *(b.get("gambar") for b in t.BUKTI)] if x and not (SINI/x).exists()]
 if s: raise SystemExit("\n".join(s))
 if arah == "dengar":
     if not V: raise SystemExit("Isi VIDEO dulu.")
@@ -19,6 +19,8 @@ for i, b in enumerate(B, 1):
     if b["tamat"] > saat+.1: s.append(f"Bukti {i}: tamat selepas video habis.")
     if i < len(B) and b["tamat"] > B[i]["mula"]+.001: s.append(f"Bukti {i} bertindih dengan bukti {i+1}.")
     if i < len(B) and 0 < B[i]["mula"]-b["tamat"] < .5: s.append(f"Antara bukti {i} dan {i+1}, muka keluar kurang setengah saat dan nampak macam berkelip. Sambungkan.")
+for m, z, a, k in getattr(t, "ZUM", []):
+    if k != 1 and any(b["jenis"] == "split" and abs(b["mula"]-z) < .05 for b in B): print(f"ZUM tamat pada saiz {k} tepat masa panel turun ({z}). Habiskan pada 1, kalau tak latar dan muka melompat.")
 if s: raise SystemExit("\n".join(s))
 K = t.KAPSYEN or (dengar.kapsyen(dengar.kata(V, KERJA/f"kata-{t.NAMA}-{BHS or 'auto'}.json", BHS)) if V else [])
 if V and arah == "semak":
